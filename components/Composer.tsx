@@ -488,7 +488,6 @@ export function Composer({
                     <motion.button
                       key={t}
                       type="button"
-                      layout
                       whileTap={{ scale: 0.94 }}
                       onClick={() => toggleTag(t)}
                       aria-pressed={on}
@@ -542,7 +541,7 @@ export function Composer({
               </div>
               <ul className="mt-4 space-y-2.5">
                 {checks.map((c, i) => (
-                  <motion.li key={i} layout className="flex items-start gap-2.5 text-sm">
+                  <motion.li key={i} className="flex items-start gap-2.5 text-sm">
                     <motion.span
                       animate={{ scale: c.ok ? [1, 1.25, 1] : 1, backgroundColor: c.ok ? '#FFFFFF' : '#000000' }}
                       transition={{ duration: 0.3 }}

@@ -44,7 +44,6 @@ export function ReviewCard({
 
   return (
     <motion.li
-      layout
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 260, damping: 28, delay: Math.min(index, 8) * 0.04 }}

@@ -1,12 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { memo } from 'react';
 import type { Professor, Stats } from '@/lib/types';
 import { IconArrow, IconBookmark } from './icons';
 import { ProfessorAvatar } from './ProfessorAvatar';
 import { CountUp, MetricBar, TagChip, Waveform } from './ui/Telemetry';
 
-export function ProfessorCard({
+// memo: toggling one bookmark or typing in the search box no longer re-renders every card.
+export const ProfessorCard = memo(function ProfessorCard({
   prof,
   stats,
   subjectCount,
@@ -19,8 +21,8 @@ export function ProfessorCard({
   stats: Stats | null;
   subjectCount: number;
   saved: boolean;
-  onToggleSave: () => void;
-  onOpen: () => void;
+  onToggleSave: (id: number) => void;
+  onOpen: (id: number) => void;
   index: number;
 }) {
   const hasData = !!stats && stats.review_count > 0;
@@ -28,13 +30,10 @@ export function ProfessorCard({
 
   return (
     <motion.article
-      layout
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.15 } }}
-      transition={{ type: 'spring', stiffness: 260, damping: 28, delay: Math.min(index, 12) * 0.03 }}
-      whileHover={{ y: -4 }}
-      className="group relative flex flex-col overflow-hidden border border-ink-800 bg-black/70 transition-colors hover:border-white"
+      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1], delay: Math.min(index, 8) * 0.025 }}
+      className="group relative flex flex-col overflow-hidden border border-ink-800 bg-black/70 transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-white"
     >
       <div className="scan-sweep" aria-hidden />
 
@@ -43,7 +42,7 @@ export function ProfessorCard({
         <span className="truncate pl-3">{prof.department ?? '—'}</span>
       </div>
 
-      <button onClick={onOpen} className="flex flex-1 flex-col p-4 text-left" aria-label={`Abrir expediente de ${prof.full_name}`}>
+      <button onClick={() => onOpen(prof.id)} className="flex flex-1 flex-col p-4 text-left" aria-label={`Abrir expediente de ${prof.full_name}`}>
         <div className="flex items-center gap-3 pr-9">
           <ProfessorAvatar prof={prof} />
           <div className="min-w-0">
@@ -64,7 +63,8 @@ export function ProfessorCard({
               {hasData ? `${stats!.recommend_pct ?? 0}% lo recomienda` : 'Sin datos aún'}
             </div>
           </div>
-          <Waveform seed={prof.id} intensity={overall == null ? null : overall / 5} className="h-12 w-28" />
+          {/* bars only animate while hovering the card (saves hundreds of running animations) */}
+          <Waveform seed={prof.id} intensity={overall == null ? null : overall / 5} bars={16} className="wave-hover h-12 w-24" />
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
@@ -89,7 +89,7 @@ export function ProfessorCard({
 
       <motion.button
         whileTap={{ scale: 0.85 }}
-        onClick={onToggleSave}
+        onClick={() => onToggleSave(prof.id)}
         aria-pressed={saved}
         aria-label={saved ? 'Quitar de guardados' : 'Guardar profesor'}
         className={`absolute right-3 top-10 grid h-8 w-8 place-items-center border transition ${
@@ -100,4 +100,4 @@ export function ProfessorCard({
       </motion.button>
     </motion.article>
   );
-}
+});

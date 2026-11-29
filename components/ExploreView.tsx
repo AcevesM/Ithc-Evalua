@@ -1,7 +1,7 @@
 'use client';
 
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
-import { useMemo } from 'react';
+import { LayoutGroup, motion } from 'framer-motion';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { SORTS, type SortKey } from '@/lib/constants';
 import type { Catalog, Professor, Stats } from '@/lib/types';
 import { candidateProfessors } from '@/lib/match';
@@ -14,6 +14,8 @@ import { CountUp, PulseDot } from './ui/Telemetry';
 export type Filters = { majorId: number | null; subjectId: number | null; query: string; sort: SortKey };
 
 type Row = { prof: Professor; stats: Stats | null };
+
+const PAGE_SIZE = 24;
 
 function cmpNullable(a: number | null | undefined, b: number | null | undefined, dir: 1 | -1) {
   const an = a == null;
@@ -92,7 +94,14 @@ export function ExploreView({
   onToggleSave: (id: number) => void;
   onOpen: (id: number) => void;
 }) {
-  const { majorId, subjectId, query, sort } = filters;
+  const { majorId, subjectId, sort } = filters;
+  // Typing stays instant; the (heavier) filtering catches up a frame later.
+  const query = useDeferredValue(filters.query);
+
+  // Render cards in pages: 277 animated cards at once made every interaction sluggish.
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  useEffect(() => setLimit(PAGE_SIZE), [majorId, subjectId, query, sort]);
+  const sentinelRef = useRef<HTMLDivElement>(null);
 
   const subjectOptions = useMemo(() => {
     if (majorId == null) return catalog.subjects.map((s) => ({ subject: s, semester: null as number | null }));
@@ -124,6 +133,23 @@ export function ExploreView({
     }
     return sortRows(out, sort);
   }, [catalog, majorId, subjectId, query, sort]);
+
+  const visibleRows = rows.slice(0, limit);
+  const hasMore = visibleRows.length < rows.length;
+
+  // Auto-load the next page when the "Mostrar más" button scrolls into view.
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || !hasMore) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) setLimit((l) => l + PAGE_SIZE);
+      },
+      { rootMargin: '400px' },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [hasMore, limit]);
 
   const major = majorId != null ? catalog.majorsById.get(majorId) : null;
   const subject = subjectId != null ? catalog.subjectsById.get(subjectId) : null;
@@ -245,13 +271,13 @@ export function ExploreView({
               <span className="relative w-full">
                 <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
                 <input
-                  value={query}
+                  value={filters.query}
                   onChange={(e) => setFilters({ ...filters, query: e.target.value })}
                   placeholder="Buscar profesor por nombre…"
                   className="w-full border border-ink-800 bg-black py-2.5 pl-9 pr-9 text-sm placeholder:text-ink-500 transition hover:border-ink-500 focus:border-white focus:outline-none"
                   aria-label="Buscar profesor"
                 />
-                {query && (
+                {filters.query && (
                   <button
                     onClick={() => setFilters({ ...filters, query: '' })}
                     className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-ink-500 hover:text-white"
@@ -306,22 +332,32 @@ export function ExploreView({
             </p>
           </div>
         ) : (
-          <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence initial={false}>
-              {rows.map((r, i) => (
+          <>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {visibleRows.map((r, i) => (
                 <ProfessorCard
                   key={r.prof.id}
-                  index={i}
+                  index={i % PAGE_SIZE}
                   prof={r.prof}
                   stats={r.stats}
                   subjectCount={catalog.subjectsByProf.get(r.prof.id)?.length ?? 0}
                   saved={savedIds.has(r.prof.id)}
-                  onToggleSave={() => onToggleSave(r.prof.id)}
-                  onOpen={() => onOpen(r.prof.id)}
+                  onToggleSave={onToggleSave}
+                  onOpen={onOpen}
                 />
               ))}
-            </AnimatePresence>
-          </motion.div>
+            </div>
+            {visibleRows.length < rows.length && (
+              <div ref={sentinelRef} className="mt-8 flex justify-center">
+                <button
+                  onClick={() => setLimit((l) => l + PAGE_SIZE)}
+                  className="border border-ink-800 px-5 py-2.5 font-mono text-[11px] uppercase tracking-widest text-ink-300 transition hover:border-white hover:text-white active:scale-[0.97]"
+                >
+                  Mostrar más · {rows.length - visibleRows.length} restantes
+                </button>
+              </div>
+            )}
+          </>
         )}
       </section>
     </div>

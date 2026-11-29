@@ -17,10 +17,11 @@ import { useAuth } from './providers/AuthProvider';
 import { useToast } from './providers/ToastProvider';
 import { Sheet } from './ui/Sheet';
 
+// Light, fast view switch (a blur filter over the whole page was the main cause of lag).
 const viewMotion = {
-  initial: { opacity: 0, y: 24, filter: 'blur(4px)' },
-  animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
-  exit: { opacity: 0, y: -16, filter: 'blur(4px)' },
+  initial: { opacity: 0, y: 10 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] } },
+  exit: { opacity: 0, transition: { duration: 0.08 } },
 };
 
 export default function AppShell() {
@@ -47,19 +48,21 @@ export default function AppShell() {
     router.push('/login');
   }, [router, toast]);
 
+  // Stable callback (depends on saved.toggle, not the whole hook object) so memoized cards don't re-render.
+  const toggleSavedId = saved.toggle;
   const toggleSave = useCallback(
     async (id: number) => {
-      const r = await saved.toggle(id);
+      const r = await toggleSavedId(id);
       if (r === 'auth') requireAuth();
       else if (r === 'error') toast('No se pudo actualizar tus guardados.', 'error');
       else toast(r === 'added' ? 'Profesor guardado.' : 'Quitado de guardados.', 'ok');
     },
-    [saved, requireAuth, toast],
+    [toggleSavedId, requireAuth, toast],
   );
 
   const goView = (v: View) => {
     setView(v);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   };
 
   const evaluate = (professorId: number, subjectId: number | null) => {
@@ -90,7 +93,7 @@ export default function AppShell() {
           </div>
         ) : (
           <AnimatePresence mode="wait">
-            <motion.div key={view} {...viewMotion} transition={{ type: 'spring', stiffness: 220, damping: 28 }}>
+            <motion.div key={view} {...viewMotion}>
               {view === 'explore' && (
                 <ExploreView
                   catalog={catalog}

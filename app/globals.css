@@ -74,6 +74,15 @@ body {
   animation: wave 1s ease-in-out infinite alternate;
 }
 
+/* Card waveforms sit still until the card is hovered */
+.wave-hover .wave-bar {
+  animation-play-state: paused;
+}
+
+.group:hover .wave-hover .wave-bar {
+  animation-play-state: running;
+}
+
 @keyframes wave {
   from {
     transform: scaleY(0.3);
