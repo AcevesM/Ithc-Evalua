@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #000;
+  color: #fff;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #fff;
+  color: #000;
+}
+
+*:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- Technical backgrounds ---------- */
+.bg-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-grid-fine {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.022) 0,
+    rgba(255, 255, 255, 0.022) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse at 50% 0%, transparent 40%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+/* Hatched fill — used for "workload" so heavier ≠ better at a glance */
+.bar-hatch {
+  background-image: repeating-linear-gradient(-45deg, #fff 0 2px, transparent 2px 5px);
+}
+
+/* ---------- Kinetic primitives ---------- */
+.wave-bar {
+  transform-origin: bottom;
+  animation: wave 1s ease-in-out infinite alternate;
+}
+
+@keyframes wave {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ping-slow {
+  animation: ping-slow 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping-slow {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.scan-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.07) 50%, transparent 100%);
+  background-size: 100% 40%;
+  background-repeat: no-repeat;
+  opacity: 0;
+}
+
+.group:hover .scan-sweep {
+  opacity: 1;
+  animation: sweep 1.1s ease-out;
+}
+
+@keyframes sweep {
+  from {
+    background-position: 0 -40%;
+  }
+  to {
+    background-position: 0 140%;
+  }
+}
+
+.blink {
+  animation: blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ---------- Form controls ---------- */
+.select-bw {
+  appearance: none;
+  background-color: #000;
+  background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2.5rem;
+}
+
+.select-bw:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.select-bw option,
+.select-bw optgroup {
+  background: #0a0a0a;
+  color: #fff;
+}
+
+/* Thin monochrome scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #262626 transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* ---------- Mascot (7 s loop): look left → right → up, blink, "miau" ---------- */
+.mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-blink 7s ease-in-out infinite;
+}
+
+.mascot-pupils {
+  animation: mascot-look 7s ease-in-out infinite;
+}
+
+.mascot-mouth-closed {
+  animation: mascot-mouth-closed 7s linear infinite;
+}
+
+.mascot-mouth-open {
+  opacity: 0;
+  animation: mascot-mouth-open 7s linear infinite;
+}
+
+@keyframes mascot-blink {
+  0%,
+  32%,
+  35%,
+  84%,
+  86.5%,
+  89%,
+  100% {
+    transform: scaleY(1);
+  }
+  33.5%,
+  85.25%,
+  87.75% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes mascot-look {
+  0%,
+  10% {
+    transform: translate(0, 0);
+  }
+  15%,
+  28% {
+    transform: translate(-7px, 1px);
+  }
+  38%,
+  50% {
+    transform: translate(7px, 1px);
+  }
+  56%,
+  70% {
+    transform: translate(0, -5px);
+  }
+  76%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes mascot-mouth-closed {
+  0%,
+  57.9%,
+  68.1%,
+  100% {
+    opacity: 1;
+  }
+  58%,
+  68% {
+    opacity: 0;
+  }
+}
+
+@keyframes mascot-mouth-open {
+  0%,
+  57.9%,
+  68.1%,
+  100% {
+    opacity: 0;
+  }
+  58%,
+  68% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-eyes,
+  .mascot-pupils,
+  .mascot-mouth-closed,
+  .mascot-mouth-open {
+    animation: none !important;
+  }
+
+  .wave-bar,
+  .marquee-track,
+  .ping-slow,
+  .blink,
+  .group:hover .scan-sweep {
+    animation: none !important;
+  }
+}
