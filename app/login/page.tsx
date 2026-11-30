@@ -24,6 +24,18 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
+  // "Reenviar correo" appears after sign-up or when login fails because the email isn't confirmed.
+  const [canResend, setCanResend] = useState(false);
+  const [resendWait, setResendWait] = useState(0);
+
+  useEffect(() => {
+    if (resendWait <= 0) return;
+    const t = window.setTimeout(() => setResendWait((s) => s - 1), 1000);
+    return () => window.clearTimeout(t);
+  }, [resendWait]);
+
+  const SPAM_HINT =
+    'Si no lo ves en unos minutos, revisa “Correo no deseado” / Spam (en el correo del Tec, Outlook suele mandarlo ahí o a la pestaña “Otros”).';
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('error') === 'auth') {
@@ -59,7 +71,9 @@ export default function LoginPage() {
           router.push('/');
           router.refresh();
         } else {
-          setMsg({ kind: 'ok', text: 'Te enviamos un correo de confirmación. Ábrelo para activar tu cuenta verificada.' });
+          setMsg({ kind: 'ok', text: `Te enviamos un correo de confirmación. Ábrelo para activar tu cuenta verificada. ${SPAM_HINT}` });
+          setCanResend(true);
+          setResendWait(60);
         }
       } else {
         const { error } = await getEmailAuthClient().auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } });
@@ -68,13 +82,39 @@ export default function LoginPage() {
       }
     } catch (err) {
       const text = err instanceof Error ? err.message : 'Error inesperado.';
+      const notConfirmed = /not confirmed/i.test(text);
+      if (notConfirmed) setCanResend(true);
       setMsg({
         kind: 'error',
-        text: /invalid login/i.test(text) ? 'Correo o contraseña incorrectos.' : /not confirmed/i.test(text) ? 'Confirma tu correo antes de entrar.' : text,
+        text: /invalid login/i.test(text)
+          ? 'Correo o contraseña incorrectos.'
+          : notConfirmed
+            ? `Tu correo aún no está confirmado. Abre el enlace que te enviamos o pide uno nuevo abajo. ${SPAM_HINT}`
+            : /rate limit|after \d+ seconds|too many/i.test(text)
+              ? 'Se enviaron demasiados correos seguidos. Espera un minuto e inténtalo de nuevo.'
+              : text,
       });
     } finally {
       setBusy(false);
     }
+  };
+
+  const resend = async () => {
+    if (!email || resendWait > 0) return;
+    setBusy(true);
+    const { error } = await getEmailAuthClient().auth.resend({ type: 'signup', email, options: { emailRedirectTo: redirectTo() } });
+    setBusy(false);
+    setResendWait(60);
+    setMsg(
+      error
+        ? {
+            kind: 'error',
+            text: /after \d+ seconds|rate limit/i.test(error.message)
+              ? 'Espera un poco antes de pedir otro correo (límite de envíos).'
+              : error.message,
+          }
+        : { kind: 'ok', text: `Listo, te reenviamos el correo de confirmación a ${email}. ${SPAM_HINT}` },
+    );
   };
 
   return (
@@ -198,6 +238,17 @@ export default function LoginPage() {
               {busy ? 'Procesando…' : mode === 'signin' ? 'Entrar' : mode === 'signup' ? 'Crear cuenta' : 'Enviar enlace'}
               {!busy && <IconArrow className="h-4 w-4" />}
             </motion.button>
+
+            {canResend && (
+              <button
+                type="button"
+                onClick={resend}
+                disabled={busy || resendWait > 0 || !email}
+                className="w-full border border-ink-800 py-3 font-mono text-[11px] uppercase tracking-widest text-ink-300 transition hover:border-white hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {resendWait > 0 ? `Reenviar correo de confirmación (${resendWait}s)` : 'Reenviar correo de confirmación'}
+              </button>
+            )}
           </form>
         </motion.div>
       </section>
