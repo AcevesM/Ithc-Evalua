@@ -111,7 +111,7 @@ export function ExploreView({
   const groupedSubjects = useMemo(() => {
     const groups = new Map<string, typeof subjectOptions>();
     for (const o of subjectOptions) {
-      const key = majorId == null ? o.subject.area : o.semester ? `Semestre ${o.semester}` : 'Otras';
+      const key = majorId == null ? o.subject.area : o.semester ? `Semestre ${o.semester}` : o.subject.area;
       const list = groups.get(key);
       if (list) list.push(o);
       else groups.set(key, [o]);

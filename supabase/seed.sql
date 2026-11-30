@@ -2,7 +2,8 @@
 --  ITCH · EVALÚA — Catalog seed (majors, subjects, professors)
 --  Safe to re-run (upserts). Run after schema.sql.
 --
---  NOTE: subject codes are internal example keys. Verify them against the
+--  NOTE: run seed_reticulas.sql AFTER this file: it replaces the example subjects
+--  of 9 majors with the official TecNM study plans. Remaining example keys: verify against the
 --  official retícula. Professors are in seed_professors.sql.
 -- =====================================================================
 

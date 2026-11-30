@@ -14,3 +14,8 @@ npm-debug.log*
 
 .vercel
 .env*
+
+# retícula PDFs (large, official source): only materias.tsv is versioned
+data/reticulas/*.zip
+data/reticulas/pdf/
+data/reticulas/txt/

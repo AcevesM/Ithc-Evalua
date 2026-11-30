@@ -43,6 +43,9 @@ export const MAJOR_DEPARTMENTS: Record<string, string[]> = {
   IELE: ['Eléctrica y Electrónica'],
   IMEC: ['Metal-Mecánica'],
   IMAT: ['Ingeniería en Materiales', 'Metal-Mecánica'],
+  IEME: ['Metal-Mecánica', 'Eléctrica y Electrónica'],
+  ISAU: ['Metal-Mecánica', 'Eléctrica y Electrónica'],
+  LADM: ['Ciencias Económico-Administrativas'],
 };
 export const COMMON_DEPARTMENT = 'Ciencias Básicas';
 
