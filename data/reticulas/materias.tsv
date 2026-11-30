@@ -1,410 +1,454 @@
-plan	materia
-IMAT-2010-222	Álgebra Lineal
-IMAT-2010-222	Análisis de Fallas Mecánicas
-IMAT-2010-222	Cálculo Diferencial
-IMAT-2010-222	Cálculo Integral
-IMAT-2010-222	Cálculo Vectorial
-IMAT-2010-222	Calidad
-IMAT-2010-222	Caracterización Estructural
-IMAT-2010-222	Cinética
-IMAT-2010-222	Comportamiento Mecánico de Materiales
-IMAT-2010-222	Corrosión y Degradación
-IMAT-2010-222	Desarrollo Sustentable
-IMAT-2010-222	Diagramas de Equilibrio
-IMAT-2010-222	Dibujo Asistido por Computadora
-IMAT-2010-222	Ecuaciones Diferenciales
-IMAT-2010-222	Electricidad, Magnetismo y Óptica
-IMAT-2010-222	Equilibrio Físico-Químico
-IMAT-2010-222	Fenómenos de Transporte
-IMAT-2010-222	Física del Estado Sólido
-IMAT-2010-222	Formulación y Evaluación de Proyectos
-IMAT-2010-222	Fundamentos de Administración
-IMAT-2010-222	Fundamentos de Investigación
-IMAT-2010-222	Introducción a los Biomateriales
-IMAT-2010-222	Introducción a los Nanomateriales
-IMAT-2010-222	Materiales Cerámicos
-IMAT-2010-222	Materiales Compuestos
-IMAT-2010-222	Materiales Poliméricos
-IMAT-2010-222	Mecánica Clásica
-IMAT-2010-222	Metrología y Normalización
-IMAT-2010-222	Mineralogía y Obtención de Materiales
-IMAT-2010-222	Probabilidad y Estadística
-IMAT-2010-222	Procesos de Manufactura
-IMAT-2010-222	Producción de Metales Ferrosos
-IMAT-2010-222	Producción de Metales no Ferrosos
-IMAT-2010-222	Programación de Métodos Numéricos
-IMAT-2010-222	Química
-IMAT-2010-222	Química Orgánica
-IMAT-2010-222	Solidificación
-IMAT-2010-222	Taller de Ética
-IMAT-2010-222	Taller de Investigación I
-IMAT-2010-222	Taller de Investigación II
-IMAT-2010-222	Taller de Seguridad e Higiene
-IMAT-2010-222	Técnicas de Análisis
-IMAT-2010-222	Termodinámica para Ingeniería en Materiales
-IMAT-2010-222	Transiciones de Fases
-IMAT-2010-222	Tratamientos Térmicos
-IMEC-2010-228	Álgebra Lineal
-IMEC-2010-228	Algoritmos y Programación
-IMEC-2010-228	Automatización Industrial
-IMEC-2010-228	Cálculo Diferencial
-IMEC-2010-228	Cálculo Integral
-IMEC-2010-228	Cálculo Vectorial
-IMEC-2010-228	Calidad
-IMEC-2010-228	Circuitos y Máquinas Eléctricas
-IMEC-2010-228	Contabilidad y Costos
-IMEC-2010-228	Desarrollo Sustentable
-IMEC-2010-228	Dibujo Mecánico
-IMEC-2010-228	Dinámica
-IMEC-2010-228	Diseño Mecánico I
-IMEC-2010-228	Diseño Mecánico II
-IMEC-2010-228	Ecuaciones Diferenciales
-IMEC-2010-228	Electromagnetismo
-IMEC-2010-228	Estática
-IMEC-2010-228	Fundamentos de Investigación
-IMEC-2010-228	Gestión de Proyectos
-IMEC-2010-228	Higiene y Seguridad Industrial
-IMEC-2010-228	Ingeniería de Materiales Metálicos
-IMEC-2010-228	Ingeniería de Materiales No Metálicos
-IMEC-2010-228	Instrumentación y Control
-IMEC-2010-228	Mantenimiento
-IMEC-2010-228	Máquinas de Fluidos Compresibles
-IMEC-2010-228	Máquinas de Fluidos Incompresibles
-IMEC-2010-228	Mecánica de Fluidos
-IMEC-2010-228	Mecánica de Materiales I
-IMEC-2010-228	Mecánica de Materiales II
-IMEC-2010-228	Mecanismos
-IMEC-2010-228	Métodos Numéricos
-IMEC-2010-228	Metrología y Normalización
-IMEC-2010-228	Probabilidad y Estadística
-IMEC-2010-228	Proceso Administrativo
-IMEC-2010-228	Procesos de Manufactura
-IMEC-2010-228	Química
-IMEC-2010-228	Refrigeración y Aire Acondicionado
-IMEC-2010-228	Sistemas de Generación de Energía
-IMEC-2010-228	Sistemas e Instalaciones Hidráulicas
-IMEC-2010-228	Sistemas Electrónicos
-IMEC-2010-228	Taller de Ética
-IMEC-2010-228	Taller de Investigación I
-IMEC-2010-228	Taller de Investigación II
-IMEC-2010-228	Termodinámica
-IMEC-2010-228	Transferencia de Calor
-IMEC-2010-228	Vibraciones Mecánicas
-IQUI-2010-232	Álgebra Lineal
-IQUI-2010-232	Análisis de Datos Experimentales
-IQUI-2010-232	Análisis Instrumental
-IQUI-2010-232	Balance de Materia y Energía
-IQUI-2010-232	Balance de Momento, Calor y Masa
-IQUI-2010-232	Cálculo Diferencial
-IQUI-2010-232	Cálculo Integral
-IQUI-2010-232	Cálculo Vectorial
-IQUI-2010-232	Desarrollo Sustentable
-IQUI-2010-232	Dibujo Asistido por Computadora
-IQUI-2010-232	Ecuaciones Diferenciales
-IQUI-2010-232	Electricidad, Magnetismo y Óptica
-IQUI-2010-232	Fisicoquímica I
-IQUI-2010-232	Fisicoquímica II
-IQUI-2010-232	Fundamentos de Investigación
-IQUI-2010-232	Gestión de la Calidad
-IQUI-2010-232	Ingeniería Ambiental
-IQUI-2010-232	Ingeniería de Costos
-IQUI-2010-232	Ingeniería de Proyectos
-IQUI-2010-232	Instrumentación y Control
-IQUI-2010-232	Laboratorio Integral I
-IQUI-2010-232	Laboratorio Integral II
-IQUI-2010-232	Laboratorio Integral III
-IQUI-2010-232	Mecánica Clásica
-IQUI-2010-232	Mecanismos de Transferencia
-IQUI-2010-232	Métodos Numéricos
-IQUI-2010-232	Procesos de Separación I
-IQUI-2010-232	Procesos de Separación II
-IQUI-2010-232	Procesos de Separación III
-IQUI-2010-232	Programación
-IQUI-2010-232	Química Analítica
-IQUI-2010-232	Química Inorgánica
-IQUI-2010-232	Química Orgánica I
-IQUI-2010-232	Química Orgánica II
-IQUI-2010-232	Reactores Químicos
-IQUI-2010-232	Salud y Seguridad en el Trabajo
-IQUI-2010-232	Simulación de Procesos
-IQUI-2010-232	Síntesis y Optimización de Procesos
-IQUI-2010-232	Taller de Administración Gerencial
-IQUI-2010-232	Taller de Ética
-IQUI-2010-232	Taller de Investigación I
-IQUI-2010-232	Taller de Investigación II
-IQUI-2010-232	Termodinámica
-LADM-2010-234	Administración de la Calidad
-LADM-2010-234	Administración Financiera I
-LADM-2010-234	Administración Financiera II
-LADM-2010-234	Comportamiento Organizacional
-LADM-2010-234	Comunicación Corporativa
-LADM-2010-234	Consultoría Empresarial
-LADM-2010-234	Contabilidad General
-LADM-2010-234	Contabilidad Gerencial
-LADM-2010-234	Costos de Manufactura
-LADM-2010-234	Derecho Empresarial
-LADM-2010-234	Derecho Fiscal
-LADM-2010-234	Derecho Laboral y Seguridad Social
-LADM-2010-234	Desarrollo Organizacional
-LADM-2010-234	Desarrollo Sustentable
-LADM-2010-234	Diagnóstico y Evaluación Empresarial
-LADM-2010-234	Dinámica Social
-LADM-2010-234	Economía Empresarial
-LADM-2010-234	Economía Internacional
-LADM-2010-234	Estadística para la Administración I
-LADM-2010-234	Estadística para la Administración II
-LADM-2010-234	Formulación y Evaluación de Proyectos
-LADM-2010-234	Función Administrativa I
-LADM-2010-234	Función Administrativa II
-LADM-2010-234	Fundamentos de Investigación
-LADM-2010-234	Fundamentos de Mercadotecnia
-LADM-2010-234	Gestión de la Retribución
-LADM-2010-234	Gestión Estratégica del Capital Humano I
-LADM-2010-234	Gestión Estratégica del Capital Humano II
-LADM-2010-234	Informática para la Administración
-LADM-2010-234	Innovación y Emprendedurismo
-LADM-2010-234	Macroeconomía
-LADM-2010-234	Matemáticas Aplicadas a la Administración
-LADM-2010-234	Matemáticas Financieras
-LADM-2010-234	Métodos Cuantitativos para la Administración
-LADM-2010-234	Mezcla de Mercadotecnia
-LADM-2010-234	Plan de Negocios
-LADM-2010-234	Procesos de Dirección
-LADM-2010-234	Procesos Estructurales
-LADM-2010-234	Producción
-LADM-2010-234	Sistemas de Información de Mercadotecnia
-LADM-2010-234	Taller de Desarrollo Humano
-LADM-2010-234	Taller de Ética
-LADM-2010-234	Taller de Investigación I
-LADM-2010-234	Taller de Investigación II
-LADM-2010-234	Teoría General de la Administración
-ISAU-2013-240	Administración de Sistemas Automotrices
-ISAU-2013-240	Álgebra Lineal
-ISAU-2013-240	Análisis de Circuitos Eléctricos
-ISAU-2013-240	Análisis y Síntesis de Mecanismos
-ISAU-2013-240	Automatización Industrial
-ISAU-2013-240	Cálculo Diferencial
-ISAU-2013-240	Cálculo Integral
-ISAU-2013-240	Cálculo Vectorial
-ISAU-2013-240	Circuitos Neumáticos e Hidráulicos
-ISAU-2013-240	Control
-ISAU-2013-240	Control Estadístico de Procesos Automotrices
-ISAU-2013-240	Desarrollo Sustentable
-ISAU-2013-240	Dinámica
-ISAU-2013-240	Diseño e Ingeniería Asistido por Computadora
-ISAU-2013-240	Diseño y Selección de Elementos de Máquinas
-ISAU-2013-240	Ecuaciones Diferenciales
-ISAU-2013-240	Electricidad y Magnetismo
-ISAU-2013-240	Electrónica Analógica
-ISAU-2013-240	Electrónica de Potencia
-ISAU-2013-240	Electrónica Digital
-ISAU-2013-240	Elementos Automotrices
-ISAU-2013-240	Estática
-ISAU-2013-240	Fundamentos de Dibujo
-ISAU-2013-240	Fundamentos de Investigación
-ISAU-2013-240	Gestión de la Calidad Automotriz
-ISAU-2013-240	Habilidades Directivas
-ISAU-2013-240	Ingeniería de Costos Automotrices
-ISAU-2013-240	Instrumentación
-ISAU-2013-240	Máquinas Eléctricas
-ISAU-2013-240	Mecánica de Fluidos
-ISAU-2013-240	Mecánica de Materiales
-ISAU-2013-240	Métodos Numéricos
-ISAU-2013-240	Metrología y Normalización
-ISAU-2013-240	Motores de Combustión Interna
-ISAU-2013-240	Procesos de Manufactura de Elementos Automotrices
-ISAU-2013-240	Programación Aplicada
-ISAU-2013-240	Programación Básica
-ISAU-2013-240	Química Aplicada a Sistemas Automotrices
-ISAU-2013-240	Seminario de Titulación
-ISAU-2013-240	Taller de Ética
-ISAU-2013-240	Taller de Investigación I
-ISAU-2013-240	Taller de Investigación II
-ISAU-2013-240	Tecnología y Comportamiento de los Materiales
-ISAU-2013-240	Termodinámica
-ISAU-2013-240	Tópicos de Tribología para Sistemas Automotrices
-ISAU-2013-240	Transferencia de Calor
-IIND-2010-227	Administración de las Operaciones I
-IIND-2010-227	Administración de las Operaciones II
-IIND-2010-227	Administración de Proyectos
-IIND-2010-227	Administración del Mantenimiento
-IIND-2010-227	Álgebra Lineal
-IIND-2010-227	Algoritmos y Lenguajes de Programación
-IIND-2010-227	Análisis de la Realidad Nacional
-IIND-2010-227	Cálculo Diferencial
-IIND-2010-227	Cálculo Integral
-IIND-2010-227	Cálculo Vectorial
-IIND-2010-227	Control Estadístico de la Calidad
-IIND-2010-227	Desarrollo Sustentable
-IIND-2010-227	Dibujo Industrial
-IIND-2010-227	Economía
-IIND-2010-227	Electricidad y Electrónica Industrial
-IIND-2010-227	Ergonomía
-IIND-2010-227	Estadística Inferencial I
-IIND-2010-227	Estadística Inferencial II
-IIND-2010-227	Estudio del Trabajo I
-IIND-2010-227	Estudio del Trabajo II
-IIND-2010-227	Física
-IIND-2010-227	Formulación y Evaluación de Proyectos
-IIND-2010-227	Fundamentos de Investigación
-IIND-2010-227	Gestión de Costos
-IIND-2010-227	Gestión de los Sistemas de Calidad
-IIND-2010-227	Higiene y Seguridad Industrial
-IIND-2010-227	Ingeniería de Sistemas
-IIND-2010-227	Ingeniería Económica
-IIND-2010-227	Investigación de Operaciones I
-IIND-2010-227	Investigación de Operaciones II
-IIND-2010-227	Logística y Cadenas de Suministro
-IIND-2010-227	Mercadotecnia
-IIND-2010-227	Metrología y Normalización
-IIND-2010-227	Planeación Financiera
-IIND-2010-227	Planeación y Diseño de Instalaciones
-IIND-2010-227	Probabilidad y Estadística
-IIND-2010-227	Procesos de Fabricación
-IIND-2010-227	Propiedades de los Materiales
-IIND-2010-227	Química
-IIND-2010-227	Relaciones Industriales
-IIND-2010-227	Simulación
-IIND-2010-227	Sistemas de Manufactura
-IIND-2010-227	Taller de Ética
-IIND-2010-227	Taller de Herramientas Intelectuales
-IIND-2010-227	Taller de Investigación I
-IIND-2010-227	Taller de Investigación II
-IIND-2010-227	Taller de Liderazgo
-IELE-2010-209	Álgebra Lineal
-IELE-2010-209	Cálculo Diferencial
-IELE-2010-209	Cálculo Integral
-IELE-2010-209	Cálculo Vectorial
-IELE-2010-209	Centrales Eléctricas
-IELE-2010-209	Circuitos Eléctricos I
-IELE-2010-209	Circuitos Eléctricos II
-IELE-2010-209	Comunicación Humana
-IELE-2010-209	Control de Máquinas Eléctricas
-IELE-2010-209	Control I
-IELE-2010-209	Control II
-IELE-2010-209	Controlador Lógico Programable
-IELE-2010-209	Costos y Presupuesto de Proyectos Eléctricos
-IELE-2010-209	Desarrollo Humano Integral
-IELE-2010-209	Desarrollo Sustentable
-IELE-2010-209	Dibujo Asistido por Computadora
-IELE-2010-209	Ecuaciones Diferenciales
-IELE-2010-209	Electromagnetismo
-IELE-2010-209	Electrónica Analógica
-IELE-2010-209	Electrónica Digital
-IELE-2010-209	Electrónica Industrial
-IELE-2010-209	Equipos Mecánicos
-IELE-2010-209	Física Moderna
-IELE-2010-209	Fundamentos de Investigación
-IELE-2010-209	Gestión Empresarial y Liderazgo
-IELE-2010-209	Instalaciones Eléctricas
-IELE-2010-209	Instalaciones Eléctricas Industriales
-IELE-2010-209	Instrumentación
-IELE-2010-209	Legislación en Materia Eléctrica
-IELE-2010-209	Máquinas Sincrónicas y de CD
-IELE-2010-209	Mecánica Clásica
-IELE-2010-209	Mecánica de Fluidos y Termodinámica
-IELE-2010-209	Mediciones Eléctricas
-IELE-2010-209	Métodos Numéricos
-IELE-2010-209	Modelado de Sistemas Eléctricos de Potencia
-IELE-2010-209	Motores de Inducción y Especiales
-IELE-2010-209	Probabilidad y Estadística
-IELE-2010-209	Programación
-IELE-2010-209	Pruebas y Mantenimiento Eléctrico
-IELE-2010-209	Química
-IELE-2010-209	Sistemas de Iluminación
-IELE-2010-209	Taller de Ética
-IELE-2010-209	Taller de Investigación I
-IELE-2010-209	Taller de Investigación II
-IELE-2010-209	Tecnología de los Materiales
-IELE-2010-209	Teoría Electromagnética
-IELE-2010-209	Transformadores
-IELC-2010-211	Administración Gerencial
-IELC-2010-211	Álgebra Lineal
-IELC-2010-211	Amplificadores Operacionales
-IELC-2010-211	Análisis Numérico
-IELC-2010-211	Cálculo Diferencial
-IELC-2010-211	Cálculo Integral
-IELC-2010-211	Cálculo Vectorial
-IELC-2010-211	Circuitos Eléctricos I
-IELC-2010-211	Circuitos Eléctricos II
-IELC-2010-211	Comunicación Humana
-IELC-2010-211	Control Digital
-IELC-2010-211	Control I
-IELC-2010-211	Control II
-IELC-2010-211	Controladores Lógicos Programables
-IELC-2010-211	Desarrollo Humano
-IELC-2010-211	Desarrollo Profesional
-IELC-2010-211	Desarrollo Sustentable
-IELC-2010-211	Desarrollo y Evaluación de Proyectos
-IELC-2010-211	Diodos y Transistores
-IELC-2010-211	Diseño con Transistores
-IELC-2010-211	Diseño Digital
-IELC-2010-211	Diseño Digital con VHDL
-IELC-2010-211	Ecuaciones Diferenciales
-IELC-2010-211	Electromagnetismo
-IELC-2010-211	Electrónica de Potencia
-IELC-2010-211	Física de Semiconductores
-IELC-2010-211	Fundamentos de Investigación
-IELC-2010-211	Fundamentos Financieros
-IELC-2010-211	Instrumentación
-IELC-2010-211	Introducción a las Telecomunicaciones
-IELC-2010-211	Máquinas Eléctricas
-IELC-2010-211	Marco Legal de la Empresa
-IELC-2010-211	Mecánica Clásica
-IELC-2010-211	Mediciones Eléctricas
-IELC-2010-211	Microcontroladores
-IELC-2010-211	Optoelectrónica
-IELC-2010-211	Probabilidad y Estadística
-IELC-2010-211	Programación Estructurada
-IELC-2010-211	Programación Visual
-IELC-2010-211	Química
-IELC-2010-211	Taller de Ética
-IELC-2010-211	Taller de Investigación I
-IELC-2010-211	Taller de Investigación II
-IELC-2010-211	Teoría Electromagnética
-IELC-2010-211	Tópicos Selectos de Física
-IEME-2010-210	Administración y Técnicas de Mantenimiento
-IEME-2010-210	Ahorro de Energía
-IEME-2010-210	Álgebra Lineal
-IEME-2010-210	Análisis de Circuitos Eléctricos de CA
-IEME-2010-210	Análisis de Circuitos Eléctricos de CD
-IEME-2010-210	Análisis y Síntesis de Mecanismos
-IEME-2010-210	Cálculo Diferencial
-IEME-2010-210	Cálculo Integral
-IEME-2010-210	Cálculo Vectorial
-IEME-2010-210	Controles Eléctricos
-IEME-2010-210	Desarrollo Sustentable
-IEME-2010-210	Dibujo Electromecánico
-IEME-2010-210	Dinámica
-IEME-2010-210	Diseño de Elementos de Máquinas
-IEME-2010-210	Diseño e Ingeniería Asistidos por Computadora
-IEME-2010-210	Ecuaciones Diferenciales
-IEME-2010-210	Electricidad y Magnetismo
-IEME-2010-210	Electrónica Analógica
-IEME-2010-210	Electrónica Digital
-IEME-2010-210	Estática
-IEME-2010-210	Formulación y Evaluación de Proyectos
-IEME-2010-210	Fundamentos de Investigación
-IEME-2010-210	Ingeniería de Control Clásico
-IEME-2010-210	Instalaciones Eléctricas
-IEME-2010-210	Introducción a la Programación
-IEME-2010-210	Máquinas Eléctricas
-IEME-2010-210	Máquinas y Equipos Térmicos I
-IEME-2010-210	Máquinas y Equipos Térmicos II
-IEME-2010-210	Mecánica de Fluidos
-IEME-2010-210	Mecánica de Materiales
-IEME-2010-210	Metrología y Normalización
-IEME-2010-210	Probabilidad y Estadística
-IEME-2010-210	Procesos de Manufactura
-IEME-2010-210	Química
-IEME-2010-210	Refrigeración y Aire Acondicionado
-IEME-2010-210	Sistemas Eléctricos de Potencia
-IEME-2010-210	Sistemas Hidráulicos y Neumáticos de Potencia
-IEME-2010-210	Sistemas y Máquinas de Fluidos
-IEME-2010-210	Subestaciones Eléctricas
-IEME-2010-210	Taller de Ética
-IEME-2010-210	Taller de Investigación I
-IEME-2010-210	Taller de Investigación II
-IEME-2010-210	Tecnología de los Materiales
-IEME-2010-210	Termodinámica
-IEME-2010-210	Transferencia de Calor
+plan	materia	semestre
+IMAT-2010-222	Álgebra Lineal	
+IMAT-2010-222	Análisis de Fallas Mecánicas	
+IMAT-2010-222	Cálculo Diferencial	
+IMAT-2010-222	Cálculo Integral	
+IMAT-2010-222	Cálculo Vectorial	
+IMAT-2010-222	Calidad	
+IMAT-2010-222	Caracterización Estructural	
+IMAT-2010-222	Cinética	
+IMAT-2010-222	Comportamiento Mecánico de Materiales	
+IMAT-2010-222	Corrosión y Degradación	
+IMAT-2010-222	Desarrollo Sustentable	
+IMAT-2010-222	Diagramas de Equilibrio	
+IMAT-2010-222	Dibujo Asistido por Computadora	
+IMAT-2010-222	Ecuaciones Diferenciales	
+IMAT-2010-222	Electricidad, Magnetismo y Óptica	
+IMAT-2010-222	Equilibrio Físico-Químico	
+IMAT-2010-222	Fenómenos de Transporte	
+IMAT-2010-222	Física del Estado Sólido	
+IMAT-2010-222	Formulación y Evaluación de Proyectos	
+IMAT-2010-222	Fundamentos de Administración	
+IMAT-2010-222	Fundamentos de Investigación	
+IMAT-2010-222	Introducción a los Biomateriales	
+IMAT-2010-222	Introducción a los Nanomateriales	
+IMAT-2010-222	Materiales Cerámicos	
+IMAT-2010-222	Materiales Compuestos	
+IMAT-2010-222	Materiales Poliméricos	
+IMAT-2010-222	Mecánica Clásica	
+IMAT-2010-222	Metrología y Normalización	
+IMAT-2010-222	Mineralogía y Obtención de Materiales	
+IMAT-2010-222	Probabilidad y Estadística	
+IMAT-2010-222	Procesos de Manufactura	
+IMAT-2010-222	Producción de Metales Ferrosos	
+IMAT-2010-222	Producción de Metales no Ferrosos	
+IMAT-2010-222	Programación de Métodos Numéricos	
+IMAT-2010-222	Química	
+IMAT-2010-222	Química Orgánica	
+IMAT-2010-222	Solidificación	
+IMAT-2010-222	Taller de Ética	
+IMAT-2010-222	Taller de Investigación I	
+IMAT-2010-222	Taller de Investigación II	
+IMAT-2010-222	Taller de Seguridad e Higiene	
+IMAT-2010-222	Técnicas de Análisis	
+IMAT-2010-222	Termodinámica para Ingeniería en Materiales	
+IMAT-2010-222	Transiciones de Fases	
+IMAT-2010-222	Tratamientos Térmicos	
+IMEC-2010-228	Álgebra Lineal	
+IMEC-2010-228	Algoritmos y Programación	
+IMEC-2010-228	Automatización Industrial	
+IMEC-2010-228	Cálculo Diferencial	
+IMEC-2010-228	Cálculo Integral	
+IMEC-2010-228	Cálculo Vectorial	
+IMEC-2010-228	Calidad	
+IMEC-2010-228	Circuitos y Máquinas Eléctricas	
+IMEC-2010-228	Contabilidad y Costos	
+IMEC-2010-228	Desarrollo Sustentable	
+IMEC-2010-228	Dibujo Mecánico	
+IMEC-2010-228	Dinámica	
+IMEC-2010-228	Diseño Mecánico I	
+IMEC-2010-228	Diseño Mecánico II	
+IMEC-2010-228	Ecuaciones Diferenciales	
+IMEC-2010-228	Electromagnetismo	
+IMEC-2010-228	Estática	
+IMEC-2010-228	Fundamentos de Investigación	
+IMEC-2010-228	Gestión de Proyectos	
+IMEC-2010-228	Higiene y Seguridad Industrial	
+IMEC-2010-228	Ingeniería de Materiales Metálicos	
+IMEC-2010-228	Ingeniería de Materiales No Metálicos	
+IMEC-2010-228	Instrumentación y Control	
+IMEC-2010-228	Mantenimiento	
+IMEC-2010-228	Máquinas de Fluidos Compresibles	
+IMEC-2010-228	Máquinas de Fluidos Incompresibles	
+IMEC-2010-228	Mecánica de Fluidos	
+IMEC-2010-228	Mecánica de Materiales I	
+IMEC-2010-228	Mecánica de Materiales II	
+IMEC-2010-228	Mecanismos	
+IMEC-2010-228	Métodos Numéricos	
+IMEC-2010-228	Metrología y Normalización	
+IMEC-2010-228	Probabilidad y Estadística	
+IMEC-2010-228	Proceso Administrativo	
+IMEC-2010-228	Procesos de Manufactura	
+IMEC-2010-228	Química	
+IMEC-2010-228	Refrigeración y Aire Acondicionado	
+IMEC-2010-228	Sistemas de Generación de Energía	
+IMEC-2010-228	Sistemas e Instalaciones Hidráulicas	
+IMEC-2010-228	Sistemas Electrónicos	
+IMEC-2010-228	Taller de Ética	
+IMEC-2010-228	Taller de Investigación I	
+IMEC-2010-228	Taller de Investigación II	
+IMEC-2010-228	Termodinámica	
+IMEC-2010-228	Transferencia de Calor	
+IMEC-2010-228	Vibraciones Mecánicas	
+IQUI-2010-232	Álgebra Lineal	
+IQUI-2010-232	Análisis de Datos Experimentales	
+IQUI-2010-232	Análisis Instrumental	
+IQUI-2010-232	Balance de Materia y Energía	
+IQUI-2010-232	Balance de Momento, Calor y Masa	
+IQUI-2010-232	Cálculo Diferencial	
+IQUI-2010-232	Cálculo Integral	
+IQUI-2010-232	Cálculo Vectorial	
+IQUI-2010-232	Desarrollo Sustentable	
+IQUI-2010-232	Dibujo Asistido por Computadora	
+IQUI-2010-232	Ecuaciones Diferenciales	
+IQUI-2010-232	Electricidad, Magnetismo y Óptica	
+IQUI-2010-232	Fisicoquímica I	
+IQUI-2010-232	Fisicoquímica II	
+IQUI-2010-232	Fundamentos de Investigación	
+IQUI-2010-232	Gestión de la Calidad	
+IQUI-2010-232	Ingeniería Ambiental	
+IQUI-2010-232	Ingeniería de Costos	
+IQUI-2010-232	Ingeniería de Proyectos	
+IQUI-2010-232	Instrumentación y Control	
+IQUI-2010-232	Laboratorio Integral I	
+IQUI-2010-232	Laboratorio Integral II	
+IQUI-2010-232	Laboratorio Integral III	
+IQUI-2010-232	Mecánica Clásica	
+IQUI-2010-232	Mecanismos de Transferencia	
+IQUI-2010-232	Métodos Numéricos	
+IQUI-2010-232	Procesos de Separación I	
+IQUI-2010-232	Procesos de Separación II	
+IQUI-2010-232	Procesos de Separación III	
+IQUI-2010-232	Programación	
+IQUI-2010-232	Química Analítica	
+IQUI-2010-232	Química Inorgánica	
+IQUI-2010-232	Química Orgánica I	
+IQUI-2010-232	Química Orgánica II	
+IQUI-2010-232	Reactores Químicos	
+IQUI-2010-232	Salud y Seguridad en el Trabajo	
+IQUI-2010-232	Simulación de Procesos	
+IQUI-2010-232	Síntesis y Optimización de Procesos	
+IQUI-2010-232	Taller de Administración Gerencial	
+IQUI-2010-232	Taller de Ética	
+IQUI-2010-232	Taller de Investigación I	
+IQUI-2010-232	Taller de Investigación II	
+IQUI-2010-232	Termodinámica	
+LADM-2010-234	Administración de la Calidad	
+LADM-2010-234	Administración Financiera I	
+LADM-2010-234	Administración Financiera II	
+LADM-2010-234	Comportamiento Organizacional	
+LADM-2010-234	Comunicación Corporativa	
+LADM-2010-234	Consultoría Empresarial	
+LADM-2010-234	Contabilidad General	
+LADM-2010-234	Contabilidad Gerencial	
+LADM-2010-234	Costos de Manufactura	
+LADM-2010-234	Derecho Empresarial	
+LADM-2010-234	Derecho Fiscal	
+LADM-2010-234	Derecho Laboral y Seguridad Social	
+LADM-2010-234	Desarrollo Organizacional	
+LADM-2010-234	Desarrollo Sustentable	
+LADM-2010-234	Diagnóstico y Evaluación Empresarial	
+LADM-2010-234	Dinámica Social	
+LADM-2010-234	Economía Empresarial	
+LADM-2010-234	Economía Internacional	
+LADM-2010-234	Estadística para la Administración I	
+LADM-2010-234	Estadística para la Administración II	
+LADM-2010-234	Formulación y Evaluación de Proyectos	
+LADM-2010-234	Función Administrativa I	
+LADM-2010-234	Función Administrativa II	
+LADM-2010-234	Fundamentos de Investigación	
+LADM-2010-234	Fundamentos de Mercadotecnia	
+LADM-2010-234	Gestión de la Retribución	
+LADM-2010-234	Gestión Estratégica del Capital Humano I	
+LADM-2010-234	Gestión Estratégica del Capital Humano II	
+LADM-2010-234	Informática para la Administración	
+LADM-2010-234	Innovación y Emprendedurismo	
+LADM-2010-234	Macroeconomía	
+LADM-2010-234	Matemáticas Aplicadas a la Administración	
+LADM-2010-234	Matemáticas Financieras	
+LADM-2010-234	Métodos Cuantitativos para la Administración	
+LADM-2010-234	Mezcla de Mercadotecnia	
+LADM-2010-234	Plan de Negocios	
+LADM-2010-234	Procesos de Dirección	
+LADM-2010-234	Procesos Estructurales	
+LADM-2010-234	Producción	
+LADM-2010-234	Sistemas de Información de Mercadotecnia	
+LADM-2010-234	Taller de Desarrollo Humano	
+LADM-2010-234	Taller de Ética	
+LADM-2010-234	Taller de Investigación I	
+LADM-2010-234	Taller de Investigación II	
+LADM-2010-234	Teoría General de la Administración	
+ISAU-2013-240	Administración de Sistemas Automotrices	
+ISAU-2013-240	Álgebra Lineal	
+ISAU-2013-240	Análisis de Circuitos Eléctricos	
+ISAU-2013-240	Análisis y Síntesis de Mecanismos	
+ISAU-2013-240	Automatización Industrial	
+ISAU-2013-240	Cálculo Diferencial	
+ISAU-2013-240	Cálculo Integral	
+ISAU-2013-240	Cálculo Vectorial	
+ISAU-2013-240	Circuitos Neumáticos e Hidráulicos	
+ISAU-2013-240	Control	
+ISAU-2013-240	Control Estadístico de Procesos Automotrices	
+ISAU-2013-240	Desarrollo Sustentable	
+ISAU-2013-240	Dinámica	
+ISAU-2013-240	Diseño e Ingeniería Asistido por Computadora	
+ISAU-2013-240	Diseño y Selección de Elementos de Máquinas	
+ISAU-2013-240	Ecuaciones Diferenciales	
+ISAU-2013-240	Electricidad y Magnetismo	
+ISAU-2013-240	Electrónica Analógica	
+ISAU-2013-240	Electrónica de Potencia	
+ISAU-2013-240	Electrónica Digital	
+ISAU-2013-240	Elementos Automotrices	
+ISAU-2013-240	Estática	
+ISAU-2013-240	Fundamentos de Dibujo	
+ISAU-2013-240	Fundamentos de Investigación	
+ISAU-2013-240	Gestión de la Calidad Automotriz	
+ISAU-2013-240	Habilidades Directivas	
+ISAU-2013-240	Ingeniería de Costos Automotrices	
+ISAU-2013-240	Instrumentación	
+ISAU-2013-240	Máquinas Eléctricas	
+ISAU-2013-240	Mecánica de Fluidos	
+ISAU-2013-240	Mecánica de Materiales	
+ISAU-2013-240	Métodos Numéricos	
+ISAU-2013-240	Metrología y Normalización	
+ISAU-2013-240	Motores de Combustión Interna	
+ISAU-2013-240	Procesos de Manufactura de Elementos Automotrices	
+ISAU-2013-240	Programación Aplicada	
+ISAU-2013-240	Programación Básica	
+ISAU-2013-240	Química Aplicada a Sistemas Automotrices	
+ISAU-2013-240	Seminario de Titulación	
+ISAU-2013-240	Taller de Ética	
+ISAU-2013-240	Taller de Investigación I	
+ISAU-2013-240	Taller de Investigación II	
+ISAU-2013-240	Tecnología y Comportamiento de los Materiales	
+ISAU-2013-240	Termodinámica	
+ISAU-2013-240	Tópicos de Tribología para Sistemas Automotrices	
+ISAU-2013-240	Transferencia de Calor	
+IIND-2010-227	Administración de las Operaciones I	
+IIND-2010-227	Administración de las Operaciones II	
+IIND-2010-227	Administración de Proyectos	
+IIND-2010-227	Administración del Mantenimiento	
+IIND-2010-227	Álgebra Lineal	
+IIND-2010-227	Algoritmos y Lenguajes de Programación	
+IIND-2010-227	Análisis de la Realidad Nacional	
+IIND-2010-227	Cálculo Diferencial	
+IIND-2010-227	Cálculo Integral	
+IIND-2010-227	Cálculo Vectorial	
+IIND-2010-227	Control Estadístico de la Calidad	
+IIND-2010-227	Desarrollo Sustentable	
+IIND-2010-227	Dibujo Industrial	
+IIND-2010-227	Economía	
+IIND-2010-227	Electricidad y Electrónica Industrial	
+IIND-2010-227	Ergonomía	
+IIND-2010-227	Estadística Inferencial I	
+IIND-2010-227	Estadística Inferencial II	
+IIND-2010-227	Estudio del Trabajo I	
+IIND-2010-227	Estudio del Trabajo II	
+IIND-2010-227	Física	
+IIND-2010-227	Formulación y Evaluación de Proyectos	
+IIND-2010-227	Fundamentos de Investigación	
+IIND-2010-227	Gestión de Costos	
+IIND-2010-227	Gestión de los Sistemas de Calidad	
+IIND-2010-227	Higiene y Seguridad Industrial	
+IIND-2010-227	Ingeniería de Sistemas	
+IIND-2010-227	Ingeniería Económica	
+IIND-2010-227	Investigación de Operaciones I	
+IIND-2010-227	Investigación de Operaciones II	
+IIND-2010-227	Logística y Cadenas de Suministro	
+IIND-2010-227	Mercadotecnia	
+IIND-2010-227	Metrología y Normalización	
+IIND-2010-227	Planeación Financiera	
+IIND-2010-227	Planeación y Diseño de Instalaciones	
+IIND-2010-227	Probabilidad y Estadística	
+IIND-2010-227	Procesos de Fabricación	
+IIND-2010-227	Propiedades de los Materiales	
+IIND-2010-227	Química	
+IIND-2010-227	Relaciones Industriales	
+IIND-2010-227	Simulación	
+IIND-2010-227	Sistemas de Manufactura	
+IIND-2010-227	Taller de Ética	
+IIND-2010-227	Taller de Herramientas Intelectuales	
+IIND-2010-227	Taller de Investigación I	
+IIND-2010-227	Taller de Investigación II	
+IIND-2010-227	Taller de Liderazgo	
+IELE-2010-209	Álgebra Lineal	
+IELE-2010-209	Cálculo Diferencial	
+IELE-2010-209	Cálculo Integral	
+IELE-2010-209	Cálculo Vectorial	
+IELE-2010-209	Centrales Eléctricas	
+IELE-2010-209	Circuitos Eléctricos I	
+IELE-2010-209	Circuitos Eléctricos II	
+IELE-2010-209	Comunicación Humana	
+IELE-2010-209	Control de Máquinas Eléctricas	
+IELE-2010-209	Control I	
+IELE-2010-209	Control II	
+IELE-2010-209	Controlador Lógico Programable	
+IELE-2010-209	Costos y Presupuesto de Proyectos Eléctricos	
+IELE-2010-209	Desarrollo Humano Integral	
+IELE-2010-209	Desarrollo Sustentable	
+IELE-2010-209	Dibujo Asistido por Computadora	
+IELE-2010-209	Ecuaciones Diferenciales	
+IELE-2010-209	Electromagnetismo	
+IELE-2010-209	Electrónica Analógica	
+IELE-2010-209	Electrónica Digital	
+IELE-2010-209	Electrónica Industrial	
+IELE-2010-209	Equipos Mecánicos	
+IELE-2010-209	Física Moderna	
+IELE-2010-209	Fundamentos de Investigación	
+IELE-2010-209	Gestión Empresarial y Liderazgo	
+IELE-2010-209	Instalaciones Eléctricas	
+IELE-2010-209	Instalaciones Eléctricas Industriales	
+IELE-2010-209	Instrumentación	
+IELE-2010-209	Legislación en Materia Eléctrica	
+IELE-2010-209	Máquinas Sincrónicas y de CD	
+IELE-2010-209	Mecánica Clásica	
+IELE-2010-209	Mecánica de Fluidos y Termodinámica	
+IELE-2010-209	Mediciones Eléctricas	
+IELE-2010-209	Métodos Numéricos	
+IELE-2010-209	Modelado de Sistemas Eléctricos de Potencia	
+IELE-2010-209	Motores de Inducción y Especiales	
+IELE-2010-209	Probabilidad y Estadística	
+IELE-2010-209	Programación	
+IELE-2010-209	Pruebas y Mantenimiento Eléctrico	
+IELE-2010-209	Química	
+IELE-2010-209	Sistemas de Iluminación	
+IELE-2010-209	Taller de Ética	
+IELE-2010-209	Taller de Investigación I	
+IELE-2010-209	Taller de Investigación II	
+IELE-2010-209	Tecnología de los Materiales	
+IELE-2010-209	Teoría Electromagnética	
+IELE-2010-209	Transformadores	
+IELC-2010-211	Administración Gerencial	
+IELC-2010-211	Álgebra Lineal	
+IELC-2010-211	Amplificadores Operacionales	
+IELC-2010-211	Análisis Numérico	
+IELC-2010-211	Cálculo Diferencial	
+IELC-2010-211	Cálculo Integral	
+IELC-2010-211	Cálculo Vectorial	
+IELC-2010-211	Circuitos Eléctricos I	
+IELC-2010-211	Circuitos Eléctricos II	
+IELC-2010-211	Comunicación Humana	
+IELC-2010-211	Control Digital	
+IELC-2010-211	Control I	
+IELC-2010-211	Control II	
+IELC-2010-211	Controladores Lógicos Programables	
+IELC-2010-211	Desarrollo Humano	
+IELC-2010-211	Desarrollo Profesional	
+IELC-2010-211	Desarrollo Sustentable	
+IELC-2010-211	Desarrollo y Evaluación de Proyectos	
+IELC-2010-211	Diodos y Transistores	
+IELC-2010-211	Diseño con Transistores	
+IELC-2010-211	Diseño Digital	
+IELC-2010-211	Diseño Digital con VHDL	
+IELC-2010-211	Ecuaciones Diferenciales	
+IELC-2010-211	Electromagnetismo	
+IELC-2010-211	Electrónica de Potencia	
+IELC-2010-211	Física de Semiconductores	
+IELC-2010-211	Fundamentos de Investigación	
+IELC-2010-211	Fundamentos Financieros	
+IELC-2010-211	Instrumentación	
+IELC-2010-211	Introducción a las Telecomunicaciones	
+IELC-2010-211	Máquinas Eléctricas	
+IELC-2010-211	Marco Legal de la Empresa	
+IELC-2010-211	Mecánica Clásica	
+IELC-2010-211	Mediciones Eléctricas	
+IELC-2010-211	Microcontroladores	
+IELC-2010-211	Optoelectrónica	
+IELC-2010-211	Probabilidad y Estadística	
+IELC-2010-211	Programación Estructurada	
+IELC-2010-211	Programación Visual	
+IELC-2010-211	Química	
+IELC-2010-211	Taller de Ética	
+IELC-2010-211	Taller de Investigación I	
+IELC-2010-211	Taller de Investigación II	
+IELC-2010-211	Teoría Electromagnética	
+IELC-2010-211	Tópicos Selectos de Física	
+IEME-2010-210	Administración y Técnicas de Mantenimiento	
+IEME-2010-210	Ahorro de Energía	
+IEME-2010-210	Álgebra Lineal	
+IEME-2010-210	Análisis de Circuitos Eléctricos de CA	
+IEME-2010-210	Análisis de Circuitos Eléctricos de CD	
+IEME-2010-210	Análisis y Síntesis de Mecanismos	
+IEME-2010-210	Cálculo Diferencial	
+IEME-2010-210	Cálculo Integral	
+IEME-2010-210	Cálculo Vectorial	
+IEME-2010-210	Controles Eléctricos	
+IEME-2010-210	Desarrollo Sustentable	
+IEME-2010-210	Dibujo Electromecánico	
+IEME-2010-210	Dinámica	
+IEME-2010-210	Diseño de Elementos de Máquinas	
+IEME-2010-210	Diseño e Ingeniería Asistidos por Computadora	
+IEME-2010-210	Ecuaciones Diferenciales	
+IEME-2010-210	Electricidad y Magnetismo	
+IEME-2010-210	Electrónica Analógica	
+IEME-2010-210	Electrónica Digital	
+IEME-2010-210	Estática	
+IEME-2010-210	Formulación y Evaluación de Proyectos	
+IEME-2010-210	Fundamentos de Investigación	
+IEME-2010-210	Ingeniería de Control Clásico	
+IEME-2010-210	Instalaciones Eléctricas	
+IEME-2010-210	Introducción a la Programación	
+IEME-2010-210	Máquinas Eléctricas	
+IEME-2010-210	Máquinas y Equipos Térmicos I	
+IEME-2010-210	Máquinas y Equipos Térmicos II	
+IEME-2010-210	Mecánica de Fluidos	
+IEME-2010-210	Mecánica de Materiales	
+IEME-2010-210	Metrología y Normalización	
+IEME-2010-210	Probabilidad y Estadística	
+IEME-2010-210	Procesos de Manufactura	
+IEME-2010-210	Química	
+IEME-2010-210	Refrigeración y Aire Acondicionado	
+IEME-2010-210	Sistemas Eléctricos de Potencia	
+IEME-2010-210	Sistemas Hidráulicos y Neumáticos de Potencia	
+IEME-2010-210	Sistemas y Máquinas de Fluidos	
+IEME-2010-210	Subestaciones Eléctricas	
+IEME-2010-210	Taller de Ética	
+IEME-2010-210	Taller de Investigación I	
+IEME-2010-210	Taller de Investigación II	
+IEME-2010-210	Tecnología de los Materiales	
+IEME-2010-210	Termodinámica	
+IEME-2010-210	Transferencia de Calor	
+IMCT-2010-229	Química	1
+IMCT-2010-229	Cálculo Diferencial	1
+IMCT-2010-229	Taller de Ética	1
+IMCT-2010-229	Dibujo Asistido por Computadora	1
+IMCT-2010-229	Metrología y Normalización	1
+IMCT-2010-229	Fundamentos de Investigación	1
+IMCT-2010-229	Cálculo Integral	2
+IMCT-2010-229	Álgebra Lineal	2
+IMCT-2010-229	Ciencia e Ingeniería de Materiales	2
+IMCT-2010-229	Programación Básica	2
+IMCT-2010-229	Estadística y Control de Calidad	2
+IMCT-2010-229	Administración y Contabilidad	2
+IMCT-2010-229	Cálculo Vectorial	3
+IMCT-2010-229	Procesos de Fabricación	3
+IMCT-2010-229	Electromagnetismo	3
+IMCT-2010-229	Estática	3
+IMCT-2010-229	Métodos Numéricos	3
+IMCT-2010-229	Desarrollo Sustentable	3
+IMCT-2010-229	Ecuaciones Diferenciales	4
+IMCT-2010-229	Fundamentos de Termodinámica	4
+IMCT-2010-229	Mecánica de Materiales	4
+IMCT-2010-229	Dinámica	4
+IMCT-2010-229	Análisis de Circuitos Eléctricos	4
+IMCT-2010-229	Análisis de Fluidos	5
+IMCT-2010-229	Electrónica Analógica	5
+IMCT-2010-229	Mecanismos	5
+IMCT-2010-229	Máquinas Eléctricas	5
+IMCT-2010-229	Taller de Investigación I	5
+IMCT-2010-229	Diseño de Elementos Mecánicos	6
+IMCT-2010-229	Vibraciones Mecánicas	6
+IMCT-2010-229	Electrónica Digital	6
+IMCT-2010-229	Instrumentación	6
+IMCT-2010-229	Electrónica de Potencia Aplicada	6
+IMCT-2010-229	Taller de Investigación II	6
+IMCT-2010-229	Manufactura Avanzada	7
+IMCT-2010-229	Dinámica de Sistemas	7
+IMCT-2010-229	Microcontroladores	7
+IMCT-2010-229	Mantenimiento	7
+IMCT-2010-229	Programación Avanzada	7
+IMCT-2010-229	Circuitos Hidráulicos y Neumáticos	7
+IMCT-2010-229	Formulación y Evaluación de Proyectos	8
+IMCT-2010-229	Control	8
+IMCT-2010-229	Controladores Lógicos Programables	8
+IMCT-2010-229	Robótica	9

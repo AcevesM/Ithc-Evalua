@@ -3,7 +3,7 @@
 --  Safe to re-run (upserts). Run after schema.sql.
 --
 --  NOTE: run seed_reticulas.sql AFTER this file: it replaces the example subjects
---  of 9 majors with the official TecNM study plans. Remaining example keys: verify against the
+--  of 10 majors with the official TecNM study plans. Remaining example keys: verify against the
 --  official retícula. Professors are in seed_professors.sql.
 -- =====================================================================
 

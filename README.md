@@ -46,7 +46,7 @@ supabase/
   schema.sql            tablas, índices, triggers, vistas, RLS
   seed.sql              carreras y materias
   seed_professors.sql   plantilla de profesores (generada desde data/profesores_itch_limpio.csv)
-  seed_reticulas.sql    materias oficiales de 9 carreras (generada desde data/reticulas/materias.tsv)
+  seed_reticulas.sql    materias oficiales de 10 carreras (generada desde data/reticulas/materias.tsv)
 data/
   raw/                  lista original (solo nombre + departamento)
   profesores_itch_limpio.csv  lista limpia y revisable (estado: ok / revisar / descartado)

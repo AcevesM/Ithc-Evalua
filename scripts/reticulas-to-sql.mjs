@@ -11,6 +11,7 @@ const PLAN_MAJOR = {
   'IMAT-2010-222': ['IMAT', 'Ingeniería en Materiales', 'Ingeniería en Materiales'],
   'IEME-2010-210': ['IEME', 'Ingeniería Electromecánica', 'Metal-Mecánica'],
   'ISAU-2013-240': ['ISAU', 'Ingeniería en Sistemas Automotrices', 'Metal-Mecánica'],
+  'IMCT-2010-229': ['IMCT', 'Ingeniería Mecatrónica', 'Metal-Mecánica'], // from the student's "avance reticular" (has semesters)
   'LADM-2010-234': ['LADM', 'Licenciatura en Administración', 'Ciencias Económico-Administrativas'],
 };
 const NEW_MAJORS = [['IEME', 'Ingeniería Electromecánica', 10], ['ISAU', 'Ingeniería en Sistemas Automotrices', 11], ['LADM', 'Licenciatura en Administración', 12]];
@@ -19,9 +20,9 @@ const BASICAS = /^(Álgebra Lineal|Cálculo (Diferencial|Integral|Vectorial)|Ecu
 const area = (name, plans) => {
   if (BASICAS.test(name)) return 'Ciencias Básicas';
   if (/Programaci|Algoritmos/.test(name)) return 'Sistemas y Computación';
-  if (/^(Administración (Gerencial|de Proyectos)|Comunicación Humana|Desarrollo Humano|Desarrollo Profesional|Desarrollo y Evaluación de Proyectos|Fundamentos (Financieros|de Administración)|Gestión Empresarial|Marco Legal|Habilidades Directivas|Taller de Administración|Proceso Administrativo|Contabilidad|Ingeniería de Costos|Formulación y Evaluación|Gestión de Proyectos)/.test(name)) return 'Ciencias Económico-Administrativas';
-  if (/^Control Estadístico/.test(name)) return 'Ingeniería Industrial';
-  if (/^(Equipos Mecánicos|Mecánica de Fluidos|Tecnología de los Materiales|Circuitos Neumáticos)/.test(name)) return 'Metal-Mecánica';
+  if (/^(Administración (Gerencial|de Proyectos)|Comunicación Humana|Desarrollo Humano|Desarrollo Profesional|Desarrollo y Evaluación de Proyectos|Fundamentos (Financieros|de Administración)|Gestión Empresarial|Marco Legal|Habilidades Directivas|Taller de Administración|Proceso Administrativo|Contabilidad|Administración y Contabilidad|Ingeniería de Costos|Formulación y Evaluación|Gestión de Proyectos)/.test(name)) return 'Ciencias Económico-Administrativas';
+  if (/^(Control Estadístico|Estadística y Control)/.test(name)) return 'Ingeniería Industrial';
+  if (/^(Equipos Mecánicos|Mecánica de Fluidos|Tecnología de los Materiales|Circuitos Neumáticos|Circuitos Hidráulicos)/.test(name)) return 'Metal-Mecánica';
   if (/Circuit|Eléctric|Electrónic|Control|Instrumentaci|Microcontrol|Transform|Subestacion|Iluminaci|Optoelec|Telecomunic|VHDL|Diseño Digital|Transistor|Semiconduct|Amplificador|Máquinas Sincr|Motores de Inducci/.test(name)) return 'Eléctrica y Electrónica';
   return PLAN_MAJOR[plans[0]][2];
 };
@@ -55,23 +56,23 @@ ${names.map((n, i) => `  (${q(n)}, ${q(area(n, byName.get(n)))}, ${i + 1})`).joi
 update public.subjects s set name = r.name, area = r.area from _ret r where lower(s.name) = lower(r.name);
 
 insert into public.subjects (code, name, area)
-select 'TNM-' || lpad(r.rn::text, 3, '0'), r.name, r.area from _ret r
-where not exists (select 1 from public.subjects s where lower(s.name) = lower(r.name))
-on conflict (code) do update set name = excluded.name, area = excluded.area;
+select 'TNM-' || lpad((coalesce((select max(substring(code from 5)::int) from public.subjects where code ~ '^TNM-[0-9]+$'), 0)
+  + row_number() over (order by r.rn))::text, 3, '0'), r.name, r.area from _ret r
+where not exists (select 1 from public.subjects s where lower(s.name) = lower(r.name));
 
-create temp table _ret_ms (major_code text, name text) on commit drop;
-insert into _ret_ms (major_code, name) values
-${rows.map(([p, n]) => `  (${q(PLAN_MAJOR[p][0])}, ${q(n)})`).join(',\n')};
+create temp table _ret_ms (major_code text, name text, semester smallint) on commit drop;
+insert into _ret_ms (major_code, name, semester) values
+${rows.map(([p, n, sem]) => `  (${q(PLAN_MAJOR[p][0])}, ${q(n)}, ${sem ? Number(sem) : "null"})`).join(',\n')};
 
 -- majors with an official plan: replace their subject list with the official one
 delete from public.major_subjects ms using public.majors m
 where ms.major_id = m.id and m.code in (${[...new Set(Object.values(PLAN_MAJOR).map((v) => q(v[0])))].join(', ')});
 
 insert into public.major_subjects (major_id, subject_id, semester)
-select m.id, s.id, null from _ret_ms x
+select m.id, s.id, x.semester from _ret_ms x
 join public.majors m on m.code = x.major_code
 join public.subjects s on lower(s.name) = lower(x.name)
-on conflict (major_id, subject_id) do nothing;
+on conflict (major_id, subject_id) do update set semester = excluded.semester;
 
 -- drop old example subjects that are no longer in any major and were never used
 delete from public.subjects s
