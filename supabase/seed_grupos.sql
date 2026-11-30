@@ -84,3 +84,93 @@ join public.professors p on p.full_name = v.professor
 on conflict do nothing;
 
 commit;
+
+-- ---------------------------------------------------------------------
+--  Batch 2 — data/grupos/ago-dic-2026_3er-6to-semestre.tsv (3.º a 6.º semestre)
+-- ---------------------------------------------------------------------
+begin;
+
+update public.professors p set full_name = v.full_name
+from (values
+  ('Veronica Gallegos',    'Verónica Gallegos Orozco'),
+  ('Ricardo Carbajal',     'Ricardo Alberto Carbajal Sánchez'),
+  ('Yolanda Marquez',      'Yolanda Eugenia Márquez Gardea'),
+  ('Juan Armando Márquez', 'Juan Armando Márquez Enríquez'),
+  ('Francisco Terán',      'Francisco Terán Arévalo'),
+  ('Salvador Méndez',      'José Salvador Antonio Méndez Aguirre')
+) as v(old_name, full_name)
+where p.full_name = v.old_name
+  and not exists (select 1 from public.professors x where x.full_name = v.full_name);
+
+insert into public.professors (full_name) values
+  ('José Irak Quezada Holguín'),
+  ('Almendra Dayana Romero Silvas'),
+  ('Griselda Mendoza Gómez'),
+  ('Efraín Ricardo Gutiérrez Espíndola'),
+  ('César Sergio Rubio Guerrero'),
+  ('Omar Posada Villarreal'),
+  ('Eduardo Gallegos Camarena'),
+  ('Víctor Manuel Ambriz Díaz'),
+  ('José Ángel Brito Chaparro'),
+  ('Isis María Cota Martínez'),
+  ('Ofelia Rivera Sasso'),
+  ('Rafael Ruiz Márquez'),
+  ('José Luis Torres Loredo'),
+  ('Abigail Jezabel Robles Sosa')
+on conflict (full_name) do nothing;
+
+insert into public.professor_subjects (professor_id, subject_id)
+select p.id, s.id
+from (values
+  ('Desarrollo Sustentable',           'Blanca Penélope Castro Domínguez'),
+  ('Desarrollo Sustentable',           'Silvia Genoveva Hernandez Valerio'),
+  ('Desarrollo Sustentable',           'Niza Verenice García Bueno'),
+  ('Electromagnetismo',                'José Irak Quezada Holguín'),
+  ('Electromagnetismo',                'Almendra Dayana Romero Silvas'),
+  ('Procesos de Fabricación',          'Griselda Mendoza Gómez'),
+  ('Procesos de Fabricación',          'Katia Guadalupe Rivera Vicuña'),
+  ('Métodos Numéricos',                'Daniel Villazon Bustillos'),
+  ('Métodos Numéricos',                'Efraín Ricardo Gutiérrez Espíndola'),
+  ('Estática',                         'César Sergio Rubio Guerrero'),
+  ('Estática',                         'César Alejandro Dominguez Nava'),
+  ('Estática',                         'José Irak Quezada Holguín'),
+  ('Cálculo Vectorial',                'Verónica Gallegos Orozco'),
+  ('Cálculo Vectorial',                'Yessica Prieto Maldonado'),
+  ('Cálculo Vectorial',                'David Alberto Sáenz Valverde'),
+  ('Cálculo Vectorial',                'Ricardo Alberto Carbajal Sánchez'),
+  ('Cálculo Vectorial',                'Arturo Alejos Vizcarra'),
+  ('Cálculo Vectorial',                'Angel Gabriel Leon Rubio'),
+  ('Cálculo Vectorial',                'Omar Posada Villarreal'),
+  ('Cálculo Vectorial',                'Maria Elena Estevane Ortega'),
+  ('Cálculo Vectorial',                'Erick Nadir Grijalva Reyna'),
+  ('Dinámica',                         'Eduardo Gallegos Camarena'),
+  ('Dinámica',                         'César Sergio Rubio Guerrero'),
+  ('Fundamentos de Termodinámica',     'Víctor Manuel Ambriz Díaz'),
+  ('Fundamentos de Termodinámica',     'José Ángel Brito Chaparro'),
+  ('Análisis de Circuitos Eléctricos', 'Didia Patricia Salas Peimbert'),
+  ('Análisis de Circuitos Eléctricos', 'Yolanda Eugenia Márquez Gardea'),
+  ('Mecánica de Materiales',           'Humberto Arturo Béjar Sánchez'),
+  ('Mecánica de Materiales',           'Arturo Morales Benavides'),
+  ('Mecánica de Materiales',           'Isis María Cota Martínez'),
+  ('Ecuaciones Diferenciales',         'Juan Armando Márquez Enríquez'),
+  ('Ecuaciones Diferenciales',         'Arturo Alejos Vizcarra'),
+  ('Ecuaciones Diferenciales',         'Óscar Acosta González'),
+  ('Ecuaciones Diferenciales',         'Maria Elena Estevane Ortega'),
+  ('Máquinas Eléctricas',              'Ubaldo Armando Ramos Castro'),
+  ('Análisis de Fluidos',              'Ofelia Rivera Sasso'),
+  ('Electrónica Analógica',            'Francisco Terán Arévalo'),
+  ('Electrónica Analógica',            'Rafael Ruiz Márquez'),
+  ('Taller de Investigación I',        'Carmen Jaqueline Gonzalez Aragon'),
+  ('Taller de Investigación I',        'José Luis Torres Loredo'),
+  ('Mecanismos',                       'Jaime Eduardo Trejo Aguirre'),
+  ('Diseño de Elementos Mecánicos',    'Abigail Jezabel Robles Sosa'),
+  ('Vibraciones Mecánicas',            'Luis Arnulfo Guerrero Chavez'),
+  ('Vibraciones Mecánicas',            'José Salvador Antonio Méndez Aguirre'),
+  ('Instrumentación',                  'Juan David Rodriguez Lopez'),
+  ('Taller de Investigación II',       'Carmen Jaqueline Gonzalez Aragon')
+) as v(subject, professor)
+join public.subjects   s on lower(s.name) = lower(v.subject)
+join public.professors p on p.full_name = v.professor
+on conflict do nothing;
+
+commit;
