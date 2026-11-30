@@ -5,6 +5,7 @@ import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { IconArrow, IconShield } from '@/components/icons';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { INSTITUTIONAL_DOMAIN } from '@/lib/constants';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client';
 import { getEmailAuthClient } from '@/lib/supabase/email-client';
@@ -147,7 +148,8 @@ export default function LoginPage() {
         <p className="font-mono text-[10px] uppercase tracking-widest text-ink-500">Created by Kaiser</p>
       </section>
 
-      <section className="flex items-center justify-center px-4 py-16 sm:px-6">
+      <section className="relative flex items-center justify-center px-4 py-16 sm:px-6">
+        <ThemeToggle className="absolute right-4 top-4 sm:right-6 sm:top-6" />
         <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="w-full max-w-md">
           <Link href="/" className="font-mono text-[10px] uppercase tracking-widest text-ink-500 hover:text-white">
             ← Volver al explorador

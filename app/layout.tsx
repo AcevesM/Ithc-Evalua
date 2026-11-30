@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import { Providers } from '@/components/providers/Providers';
+import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import './globals.css';
 
 const sans = Space_Grotesk({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -14,13 +15,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+  ],
   viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${sans.variable} ${mono.variable}`}>
+    // data-theme is set by THEME_INIT_SCRIPT before React hydrates → suppress the expected mismatch.
+    <html lang="es" data-theme="dark" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-screen bg-black text-white">
         <div className="bg-grid fixed inset-0 z-0" aria-hidden />
         <div className="vignette" aria-hidden />

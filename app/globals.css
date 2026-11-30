@@ -2,14 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* ---------- Theme tokens (RGB triplets) ----------
+   "black" = page background, "white" = foreground. Light mode simply inverts them,
+   so the whole monochrome design flips without per-component overrides.
+   data-theme is set before first paint by the inline script in app/layout.tsx. */
+:root,
+:root[data-theme='dark'] {
   color-scheme: dark;
+  --c-black: 0 0 0;
+  --c-white: 255 255 255;
+  --c-ink-950: 10 10 10;
+  --c-ink-900: 20 20 20;
+  --c-ink-800: 38 38 38;
+  --c-ink-500: 115 115 115;
+  --c-ink-300: 212 212 212;
+  --c-ink-100: 245 245 245;
+  --vignette: 0.85;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --c-black: 255 255 255;
+  --c-white: 0 0 0;
+  --c-ink-950: 245 245 245;
+  --c-ink-900: 235 235 235;
+  --c-ink-800: 212 212 212;
+  --c-ink-500: 110 110 110;
+  --c-ink-300: 64 64 64;
+  --c-ink-100: 23 23 23;
+  --vignette: 0.35;
 }
 
 html,
 body {
-  background: #000;
-  color: #fff;
+  background: rgb(var(--c-black));
+  color: rgb(var(--c-white));
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body {
@@ -19,25 +47,25 @@ body {
 }
 
 ::selection {
-  background: #fff;
-  color: #000;
+  background: rgb(var(--c-white));
+  color: rgb(var(--c-black));
 }
 
 *:focus-visible {
-  outline: 1px solid #fff;
+  outline: 1px solid rgb(var(--c-white));
   outline-offset: 2px;
 }
 
 /* ---------- Technical backgrounds ---------- */
 .bg-grid {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgb(var(--c-white) / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--c-white) / 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .bg-grid-fine {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgb(var(--c-white) / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--c-white) / 0.04) 1px, transparent 1px);
   background-size: 12px 12px;
 }
 
@@ -48,8 +76,8 @@ body {
   z-index: 90;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.022) 0,
-    rgba(255, 255, 255, 0.022) 1px,
+    rgb(var(--c-white) / 0.022) 0,
+    rgb(var(--c-white) / 0.022) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -60,12 +88,12 @@ body {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(ellipse at 50% 0%, transparent 40%, rgba(0, 0, 0, 0.85) 100%);
+  background: radial-gradient(ellipse at 50% 0%, transparent 40%, rgb(var(--c-black) / var(--vignette)) 100%);
 }
 
 /* Hatched fill — used for "workload" so heavier ≠ better at a glance */
 .bar-hatch {
-  background-image: repeating-linear-gradient(-45deg, #fff 0 2px, transparent 2px 5px);
+  background-image: repeating-linear-gradient(-45deg, rgb(var(--c-white)) 0 2px, transparent 2px 5px);
 }
 
 /* ---------- Kinetic primitives ---------- */
@@ -121,7 +149,7 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.07) 50%, transparent 100%);
+  background: linear-gradient(to bottom, transparent 0%, rgb(var(--c-white) / 0.07) 50%, transparent 100%);
   background-size: 100% 40%;
   background-repeat: no-repeat;
   opacity: 0;
@@ -154,8 +182,8 @@ body {
 /* ---------- Form controls ---------- */
 .select-bw {
   appearance: none;
-  background-color: #000;
-  background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%);
+  background-color: rgb(var(--c-black));
+  background-image: linear-gradient(45deg, transparent 50%, rgb(var(--c-white)) 50%), linear-gradient(135deg, rgb(var(--c-white)) 50%, transparent 50%);
   background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
@@ -169,14 +197,14 @@ body {
 
 .select-bw option,
 .select-bw optgroup {
-  background: #0a0a0a;
-  color: #fff;
+  background: rgb(var(--c-ink-950));
+  color: rgb(var(--c-white));
 }
 
 /* Thin monochrome scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #262626 transparent;
+  scrollbar-color: rgb(var(--c-ink-800)) transparent;
 }
 
 .no-scrollbar::-webkit-scrollbar {

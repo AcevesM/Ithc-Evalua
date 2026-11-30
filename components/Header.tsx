@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useAuth } from './providers/AuthProvider';
 import { DonateLink } from './Donate';
+import { ThemeToggle } from './ThemeToggle';
 import { PulseDot } from './ui/Telemetry';
 
 export type View = 'explore' | 'compose' | 'account';
@@ -90,8 +91,11 @@ export function Header({ view, onView, onAbout }: { view: View; onView: (v: View
           })}
         </nav>
 
+        {/* light / dark switch — always visible */}
+        <ThemeToggle className="ml-auto sm:ml-0" />
+
         {/* account / login: visible on phones (no room at sm) and from md up */}
-        <div className="ml-auto sm:hidden md:ml-0 md:block">
+        <div className="sm:hidden md:block">
           {user ? (
             <button
               onClick={() => onView('account')}

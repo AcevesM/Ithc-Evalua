@@ -1,17 +1,24 @@
 import type { Config } from 'tailwindcss';
 
+// Theme-aware monochrome palette. "black" = page background, "white" = foreground.
+// In light mode the CSS variables (app/globals.css) swap, so every bg-black / text-white /
+// ink-* class inverts automatically — one design, two themes.
+const v = (name: string) => `rgb(var(${name}) / <alpha-value>)`;
+
 const config: Config = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './hooks/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
+        black: v('--c-black'),
+        white: v('--c-white'),
         ink: {
-          950: '#0A0A0A',
-          900: '#141414',
-          800: '#262626',
-          500: '#737373',
-          300: '#D4D4D4',
-          100: '#F5F5F5',
+          950: v('--c-ink-950'),
+          900: v('--c-ink-900'),
+          800: v('--c-ink-800'),
+          500: v('--c-ink-500'),
+          300: v('--c-ink-300'),
+          100: v('--c-ink-100'),
         },
       },
       fontFamily: {

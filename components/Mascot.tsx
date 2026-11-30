@@ -17,8 +17,9 @@ const EAR_R = 'M182 92 Q190 46 176 36 Q164 30 132 62 Z';
 export function Mascot({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 240 240" className={className} role="img" aria-label="Mascota de ITCH Evalúa: gato negro">
-      {/* white rim: everything stroked, then covered by the black fill → only the outer outline remains */}
-      <g stroke="#fff" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" fill="#fff">
+      {/* rim: everything stroked, then covered by the black fill → only the outer outline remains.
+          Follows the theme foreground: white on dark, black (blends in) on light. */}
+      <g className="fill-white stroke-white" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
         <path d={TAIL} fill="none" strokeWidth="18" />
         <path d={BODY} />
         <path d={EAR_L} />
@@ -38,7 +39,7 @@ export function Mascot({ className = '' }: { className?: string }) {
       <path d="M174 78 Q178 52 170 46 Q162 44 144 62" fill="none" stroke="#fff" strokeWidth="1.5" opacity="0.45" />
 
       {/* whiskers */}
-      <g stroke="#fff" strokeWidth="2.5" strokeLinecap="round">
+      <g className="stroke-white" strokeWidth="2.5" strokeLinecap="round">
         <path d="M70 128 L16 120" />
         <path d="M72 138 L20 146" />
         <path d="M170 128 L224 120" />

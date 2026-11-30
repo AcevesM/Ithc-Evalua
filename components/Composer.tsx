@@ -56,9 +56,11 @@ function Step({ n, label, done, children }: { n: string; label: string; done: bo
   return (
     <section className="relative border-l border-ink-800 pb-10 pl-8 last:pb-0">
       <motion.span
-        animate={{ backgroundColor: done ? '#FFFFFF' : '#000000', color: done ? '#000000' : '#FFFFFF' }}
+        animate={{ scale: done ? [1, 1.15, 1] : 1 }}
         transition={{ duration: 0.25 }}
-        className="absolute -left-[15px] top-0 grid h-[30px] w-[30px] place-items-center border border-white font-mono text-[11px]"
+        className={`absolute -left-[15px] top-0 grid h-[30px] w-[30px] place-items-center border border-white font-mono text-[11px] transition-colors duration-200 ${
+          done ? 'bg-white text-black' : 'bg-black text-white'
+        }`}
       >
         {done ? <IconCheck className="h-3.5 w-3.5" /> : n}
       </motion.span>
@@ -543,9 +545,11 @@ export function Composer({
                 {checks.map((c, i) => (
                   <motion.li key={i} className="flex items-start gap-2.5 text-sm">
                     <motion.span
-                      animate={{ scale: c.ok ? [1, 1.25, 1] : 1, backgroundColor: c.ok ? '#FFFFFF' : '#000000' }}
+                      animate={{ scale: c.ok ? [1, 1.25, 1] : 1 }}
                       transition={{ duration: 0.3 }}
-                      className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center border border-white text-black"
+                      className={`mt-0.5 grid h-4 w-4 shrink-0 place-items-center border border-white text-black transition-colors duration-200 ${
+                        c.ok ? 'bg-white' : 'bg-black'
+                      }`}
                     >
                       {c.ok && <IconCheck className="h-3 w-3" />}
                     </motion.span>

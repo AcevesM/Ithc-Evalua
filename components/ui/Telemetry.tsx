@@ -171,19 +171,19 @@ export function ScoreGauge({ value, size = 168 }: { value: number | null; size?:
               y1={60 + Math.sin(a) * r1}
               x2={60 + Math.cos(a) * r2}
               y2={60 + Math.sin(a) * r2}
-              stroke={major ? '#D4D4D4' : '#262626'}
+              className={major ? 'stroke-ink-300' : 'stroke-ink-800'}
               strokeWidth={major ? 1 : 0.6}
             />
           );
         })}
-        <circle cx="60" cy="60" r={r} fill="none" stroke="#262626" strokeWidth="1" />
+        <circle cx="60" cy="60" r={r} fill="none" className="stroke-ink-800" strokeWidth="1" />
         <g transform="rotate(-90 60 60)">
           <motion.circle
             cx="60"
             cy="60"
             r={r}
             fill="none"
-            stroke="#fff"
+            className="stroke-white"
             strokeWidth="5"
             strokeDasharray={c}
             initial={{ strokeDashoffset: c }}
@@ -191,7 +191,7 @@ export function ScoreGauge({ value, size = 168 }: { value: number | null; size?:
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           />
         </g>
-        <circle cx="60" cy="60" r="42" fill="none" stroke="#141414" strokeWidth="1" strokeDasharray="2 3" />
+        <circle cx="60" cy="60" r="42" fill="none" className="stroke-ink-900" strokeWidth="1" strokeDasharray="2 3" />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <CountUp value={value} decimals={1} className="text-4xl font-bold leading-none tracking-tight" />
