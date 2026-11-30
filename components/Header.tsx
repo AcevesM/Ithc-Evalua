@@ -61,7 +61,8 @@ export function Header({ view, onView, onAbout }: { view: View; onView: (v: View
           </span>
         </button>
 
-        <nav className="ml-auto flex items-center" aria-label="Secciones">
+        {/* desktop/tablet tabs — on phones they move to the bottom bar (MobileNav) */}
+        <nav className="ml-auto hidden items-center sm:flex" aria-label="Secciones">
           {TABS.map((t) => {
             const active = view === t.key;
             return (
@@ -89,7 +90,8 @@ export function Header({ view, onView, onAbout }: { view: View; onView: (v: View
           })}
         </nav>
 
-        <div className="hidden md:block">
+        {/* account / login: visible on phones (no room at sm) and from md up */}
+        <div className="ml-auto sm:hidden md:ml-0 md:block">
           {user ? (
             <button
               onClick={() => onView('account')}
@@ -108,5 +110,61 @@ export function Header({ view, onView, onAbout }: { view: View; onView: (v: View
         </div>
       </div>
     </header>
+  );
+}
+
+/* ---------- Phone bottom tab bar (app-style, thumb-reachable) ---------- */
+const MOBILE_ICONS: Record<View, JSX.Element> = {
+  explore: (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-4-4" />
+    </svg>
+  ),
+  compose: (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+    </svg>
+  ),
+  account: (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+    </svg>
+  ),
+};
+
+export function MobileNav({ view, onView }: { view: View; onView: (v: View) => void }) {
+  return (
+    <nav
+      aria-label="Secciones"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-800 bg-black/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden"
+    >
+      <div className="grid grid-cols-3">
+        {TABS.map((t) => {
+          const active = view === t.key;
+          return (
+            <button
+              key={t.key}
+              onClick={() => onView(t.key)}
+              aria-current={active ? 'page' : undefined}
+              className={`relative flex flex-col items-center gap-1 py-2.5 font-mono text-[10px] uppercase tracking-widest transition active:scale-95 ${
+                active ? 'text-white' : 'text-ink-500'
+              }`}
+            >
+              {active && (
+                <motion.span
+                  layoutId="mobile-nav-active"
+                  className="absolute inset-x-6 top-0 h-0.5 bg-white"
+                  transition={{ type: 'spring', stiffness: 500, damping: 38 }}
+                />
+              )}
+              {MOBILE_ICONS[t.key]}
+              {t.label}
+            </button>
+          );
+        })}
+      </div>
+    </nav>
   );
 }

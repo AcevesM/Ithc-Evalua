@@ -12,7 +12,7 @@ import { Composer } from './Composer';
 import { DonateLink } from './Donate';
 import { Dossier } from './Dossier';
 import { ExploreView, type Filters } from './ExploreView';
-import { Header, type View } from './Header';
+import { Header, MobileNav, type View } from './Header';
 import { useAuth } from './providers/AuthProvider';
 import { useToast } from './providers/ToastProvider';
 import { Sheet } from './ui/Sheet';
@@ -82,8 +82,9 @@ export default function AppShell() {
   const closeAbout = useCallback(() => setAboutOpen(false), []);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] sm:pb-0">
       <Header view={view} onView={goView} onAbout={() => setAboutOpen(true)} />
+      <MobileNav view={view} onView={goView} />
 
       <main className="flex-1">
         {loading && !catalog ? (

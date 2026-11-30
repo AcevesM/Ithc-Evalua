@@ -196,7 +196,12 @@ export function ExploreView({
             estudiantiles verificadas.
           </motion.p>
 
-          <dl className="mt-8 grid max-w-3xl grid-cols-2 border border-ink-800 sm:grid-cols-4">
+          {/* phones/tablets: smaller mascot between the intro and the stats */}
+          <div className="mt-6 flex justify-center lg:hidden" aria-hidden>
+            <Mascot className="h-auto w-36 sm:w-44" />
+          </div>
+
+          <dl className="mt-6 grid max-w-3xl lg:mt-8 grid-cols-2 border border-ink-800 sm:grid-cols-4">
             {[
               { label: 'Profesores', value: catalog.professors.length, d: 0 },
               { label: 'Materias', value: catalog.subjects.length, d: 0 },
@@ -226,7 +231,7 @@ export function ExploreView({
       </section>
 
       {/* ---------- Filters ---------- */}
-      <section className="sticky top-[61px] z-30 border-b border-ink-800 bg-black/90 backdrop-blur sm:top-[85px]">
+      <section className="relative z-30 border-b border-ink-800 bg-black/90 backdrop-blur md:sticky md:top-[85px]">
         <div className="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:px-6">
           <LayoutGroup id="majors">
             <div className="flex items-center gap-3">
