@@ -174,3 +174,63 @@ join public.professors p on p.full_name = v.professor
 on conflict do nothing;
 
 commit;
+
+-- ---------------------------------------------------------------------
+--  Batch 3 — data/grupos/ago-dic-2026_2do-semestre.tsv (2.º semestre)
+-- ---------------------------------------------------------------------
+begin;
+
+update public.professors p set full_name = v.full_name
+from (values
+  ('Jose Robles Heras', 'José de Jesús Robles Heras'),
+  ('Yolanda Cabrales',  'Yolanda Cabrales Rosales')
+) as v(old_name, full_name)
+where p.full_name = v.old_name
+  and not exists (select 1 from public.professors x where x.full_name = v.full_name);
+
+insert into public.professors (full_name) values
+  ('José Alberto Domínguez Terrazas'),
+  ('Luis Mauricio Mojarro Carrillo'),
+  ('Miriam Béjar Sánchez'),
+  ('Claudia Elizabeth Rojo González'),
+  ('Claudia María Sinaloa Rodríguez'),
+  ('José Luis Herrera Aguilar'),
+  ('Luis Carlos Rodríguez Pacheco'),
+  ('Wendy Janett Guzmán González'),
+  ('Michael René González Arriaga')
+on conflict (full_name) do nothing;
+
+insert into public.professor_subjects (professor_id, subject_id)
+select p.id, s.id
+from (values
+  ('Programación Básica',                'José Alberto Domínguez Terrazas'),
+  ('Programación Básica',                'José de Jesús Robles Heras'),
+  ('Ciencia e Ingeniería de Materiales', 'Claudia Angelica Garcia Aguirre'),
+  ('Álgebra Lineal',                     'Jesus Francisco Duarte Martinez'),
+  ('Álgebra Lineal',                     'Yessica Prieto Maldonado'),
+  ('Álgebra Lineal',                     'Luis Mauricio Mojarro Carrillo'),
+  ('Álgebra Lineal',                     'Norberto Valdiviezo Godina'),
+  ('Álgebra Lineal',                     'Miriam Béjar Sánchez'),
+  ('Álgebra Lineal',                     'Yolanda Cabrales Rosales'),
+  ('Álgebra Lineal',                     'Juan Enrique Sepúlveda Contreras'),
+  ('Álgebra Lineal',                     'Maria Elena Estevane Ortega'),
+  ('Administración y Contabilidad',      'Claudia Elizabeth Rojo González'),
+  ('Administración y Contabilidad',      'María Gisela Soria Villa'),
+  ('Administración y Contabilidad',      'Claudia María Sinaloa Rodríguez'),
+  ('Cálculo Integral',                   'Yolanda Cabrales Rosales'),
+  ('Cálculo Integral',                   'Daniel Villazon Bustillos'),
+  ('Cálculo Integral',                   'Angel Gabriel Leon Rubio'),
+  ('Cálculo Integral',                   'José Luis Herrera Aguilar'),
+  ('Cálculo Integral',                   'Juan Armando Márquez Enríquez'),
+  ('Cálculo Integral',                   'Luis Carlos Rodríguez Pacheco'),
+  ('Cálculo Integral',                   'Wendy Janett Guzmán González'),
+  ('Estadística y Control de Calidad',   'Rita Luna Gándara'),
+  ('Estadística y Control de Calidad',   'Michael René González Arriaga'),
+  ('Estadística y Control de Calidad',   'Francisco Duran Hernandez'),
+  ('Estadística y Control de Calidad',   'Karla Yanet Arias Talavera')
+) as v(subject, professor)
+join public.subjects   s on lower(s.name) = lower(v.subject)
+join public.professors p on p.full_name = v.professor
+on conflict do nothing;
+
+commit;
