@@ -1,7 +1,12 @@
-# Plantillas de correo (Supabase → Authentication → Emails → Templates)
+# Plantillas de correo (OPCIONAL — requiere SMTP propio)
 
-Los enlaces apuntan a `/auth/confirm` (flujo `token_hash`): funcionan aunque el correo
-se abra en otro navegador o en el celular, y los escáneres de correo no gastan el enlace.
+Con las plantillas **predeterminadas** de Supabase la confirmación ya funciona en cualquier
+dispositivo: los correos se piden con el flujo implícito (`lib/supabase/email-client.ts`) y
+`/auth/confirm` guarda la sesión que viene en el enlace.
+
+Supabase solo deja editar plantillas si configuras **SMTP propio** (Authentication → Emails →
+Configurar SMTP; p. ej. Resend o Brevo). Si lo haces, usa estas: el enlace con `token_hash`
+pide un clic en `/auth/confirm`, así los escáneres de correo (Outlook/Office 365) no gastan el enlace.
 
 ## Confirm signup
 

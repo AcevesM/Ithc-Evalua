@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { IconArrow, IconShield } from '@/components/icons';
 import { INSTITUTIONAL_DOMAIN } from '@/lib/constants';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client';
+import { getEmailAuthClient } from '@/lib/supabase/email-client';
 
 type Mode = 'signin' | 'signup' | 'magic';
 
@@ -33,7 +34,8 @@ export default function LoginPage() {
     }
   }, []);
 
-  const redirectTo = () => `${window.location.origin}/auth/callback`;
+  // Email links land on /auth/confirm, which works on any device (see lib/supabase/email-client.ts).
+  const redirectTo = () => `${window.location.origin}/auth/confirm`;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,16 +51,18 @@ export default function LoginPage() {
         router.refresh();
       } else if (mode === 'signup') {
         if (password.length < 8) throw new Error('La contraseña debe tener al menos 8 caracteres.');
-        const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: redirectTo() } });
+        const { data, error } = await getEmailAuthClient().auth.signUp({ email, password, options: { emailRedirectTo: redirectTo() } });
         if (error) throw error;
         if (data.session) {
+          // Email confirmation disabled in Supabase → hand the session to the main (cookie) client.
+          await sb.auth.setSession({ access_token: data.session.access_token, refresh_token: data.session.refresh_token });
           router.push('/');
           router.refresh();
         } else {
           setMsg({ kind: 'ok', text: 'Te enviamos un correo de confirmación. Ábrelo para activar tu cuenta verificada.' });
         }
       } else {
-        const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } });
+        const { error } = await getEmailAuthClient().auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo() } });
         if (error) throw error;
         setMsg({ kind: 'ok', text: 'Revisa tu correo: te enviamos un enlace para entrar sin contraseña.' });
       }

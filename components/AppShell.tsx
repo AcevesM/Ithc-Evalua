@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useCatalog } from '@/hooks/useCatalog';
 import { useSaved } from '@/hooks/useSaved';
 import type { ComposeSeed } from '@/lib/types';
@@ -41,6 +41,13 @@ export default function AppShell() {
     setDossierOpen(id != null);
   }, []);
   const [aboutOpen, setAboutOpen] = useState(false);
+
+  // Email links that fell back to the Site URL ("/") still carry the session/error in the
+  // fragment → hand them to /auth/confirm (runs before AuthProvider's effect: children first).
+  useEffect(() => {
+    const h = window.location.hash;
+    if (/access_token=|error_code=|error_description=/.test(h)) window.location.replace(`/auth/confirm${h}`);
+  }, []);
   const [seed, setSeed] = useState<ComposeSeed | null>(null);
 
   const requireAuth = useCallback(() => {
