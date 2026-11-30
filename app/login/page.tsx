@@ -26,7 +26,10 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('error') === 'auth') {
-      setMsg({ kind: 'error', text: 'El enlace expiró o no es válido. Solicita uno nuevo.' });
+      setMsg({
+        kind: 'error',
+        text: 'No pudimos iniciar tu sesión con ese enlace (pasa si lo abriste en otro navegador o ya lo habías usado). Si ya confirmaste tu correo, entra con tu correo y contraseña.',
+      });
     }
   }, []);
 
