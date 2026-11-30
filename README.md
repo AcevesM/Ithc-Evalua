@@ -47,6 +47,7 @@ supabase/
   seed.sql              carreras y materias
   seed_professors.sql   plantilla de profesores (generada desde data/profesores_itch_limpio.csv)
   seed_reticulas.sql    materias oficiales de 10 carreras (generada desde data/reticulas/materias.tsv)
+  seed_grupos.sql       quién imparte qué (lista oficial de grupos, data/grupos/)
 data/
   raw/                  lista original (solo nombre + departamento)
   profesores_itch_limpio.csv  lista limpia y revisable (estado: ok / revisar / descartado)
@@ -81,7 +82,7 @@ scripts/
 
 ## 2. Supabase
 1. Crea un proyecto en <https://supabase.com>.
-2. **SQL Editor** → ejecuta en orden: `supabase/schema.sql`, `supabase/seed.sql`, `supabase/seed_reticulas.sql` y `supabase/seed_professors.sql`.
+2. **SQL Editor** → ejecuta en orden: `supabase/schema.sql`, `supabase/seed.sql`, `supabase/seed_professors.sql`, `supabase/seed_reticulas.sql` y `supabase/seed_grupos.sql`.
 3. **Authentication → Providers → Email**: déjalo activado con **Confirm email** encendido. Ese es el respaldo de la insignia "Cuenta verificada".
 4. **Authentication → URL Configuration**:
    - Site URL: `http://localhost:3000` (cámbiala por tu dominio de Vercel cuando despliegues).

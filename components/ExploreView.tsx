@@ -121,17 +121,21 @@ export function ExploreView({
 
   const rows = useMemo(() => {
     const { linked, related } = candidateProfessors(catalog, majorId, subjectId);
-    const ids = [...linked, ...related];
     const q = norm(query.trim());
-    const out: Row[] = [];
-    for (const id of ids) {
-      const prof = catalog.professorsById.get(id);
-      if (!prof) continue;
-      if (q && !norm(prof.full_name).includes(q)) continue;
-      const stats = subjectId != null ? catalog.subjectStats.get(`${id}:${subjectId}`) ?? null : catalog.stats.get(id) ?? null;
-      out.push({ prof, stats });
-    }
-    return sortRows(out, sort);
+    const build = (ids: Iterable<number>) => {
+      const out: Row[] = [];
+      for (const id of ids) {
+        const prof = catalog.professorsById.get(id);
+        if (!prof) continue;
+        if (q && !norm(prof.full_name).includes(q)) continue;
+        const stats = subjectId != null ? catalog.subjectStats.get(`${id}:${subjectId}`) ?? null : catalog.stats.get(id) ?? null;
+        out.push({ prof, stats });
+      }
+      return out;
+    };
+    // With a subject selected, the professors who actually teach it come first; department peers after.
+    if (subjectId != null) return [...sortRows(build(linked), sort), ...sortRows(build(related), sort)];
+    return sortRows(build([...linked, ...related]), sort);
   }, [catalog, majorId, subjectId, query, sort]);
 
   const visibleRows = rows.slice(0, limit);
