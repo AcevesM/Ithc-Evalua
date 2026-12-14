@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
+import { LayoutGroup, motion } from 'framer-motion';
 import { useCallback, useEffect, useState } from 'react';
 import { getSupabase } from '@/lib/supabase/client';
 import type { Catalog, Proposal, ReviewFeedItem } from '@/lib/types';
@@ -154,12 +154,10 @@ export function AccountView({
         </button>
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
+      <motion.div
           key={tab}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.2 }}
           className="mt-6"
         >
@@ -263,7 +261,6 @@ export function AccountView({
               </ul>
             ))}
         </motion.div>
-      </AnimatePresence>
     </div>
   );
 }

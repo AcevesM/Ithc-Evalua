@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { useCatalog } from '@/hooks/useCatalog';
@@ -17,11 +17,11 @@ import { useAuth } from './providers/AuthProvider';
 import { useToast } from './providers/ToastProvider';
 import { Sheet } from './ui/Sheet';
 
-// Light, fast view switch (a blur filter over the whole page was the main cause of lag).
+// Light, fast view switch: enter-only. No AnimatePresence mode="wait" here — with nested
+// presences (e.g. the account tabs) its exit could never finish, leaving <main> empty.
 const viewMotion = {
   initial: { opacity: 0, y: 10 },
   animate: { opacity: 1, y: 0, transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] } },
-  exit: { opacity: 0, transition: { duration: 0.08 } },
 };
 
 export default function AppShell() {
@@ -100,8 +100,7 @@ export default function AppShell() {
             </div>
           </div>
         ) : (
-          <AnimatePresence mode="wait">
-            <motion.div key={view} {...viewMotion}>
+          <motion.div key={view} {...viewMotion}>
               {view === 'explore' && (
                 <ExploreView
                   catalog={catalog}
@@ -133,8 +132,7 @@ export default function AppShell() {
                   onChanged={reload}
                 />
               )}
-            </motion.div>
-          </AnimatePresence>
+          </motion.div>
         )}
       </main>
 
