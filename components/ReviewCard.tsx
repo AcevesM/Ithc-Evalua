@@ -51,10 +51,9 @@ export function ReviewCard({
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-ink-900 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-ink-500">
         <span className="text-white">{review.author_handle}</span>
-        <span className="flex items-center gap-1 text-ink-300" title="Publicada desde una cuenta autenticada; la identidad no se muestra">
-          <IconShield className="h-3.5 w-3.5" /> Cuenta verificada
+        <span className="flex items-center gap-1 text-ink-300" title="Publicada desde una cuenta registrada que pasó la verificación anti-bots; la identidad no se muestra">
+          <IconShield className="h-3.5 w-3.5" /> Cuenta registrada
         </span>
-        {review.author_institutional && <TagChip inverted>Correo ITCH</TagChip>}
         {review.is_mine && <TagChip inverted>Tu reseña</TagChip>}
         {review.hidden && <TagChip>Oculta por reportes</TagChip>}
         <span className="ml-auto">

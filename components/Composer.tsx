@@ -332,7 +332,7 @@ export function Composer({
               className="mt-6 flex flex-wrap items-center gap-4 border border-white p-4"
             >
               <IconLock className="h-5 w-5" />
-              <p className="flex-1 text-sm">Para publicar necesitas una cuenta verificada. Puedes explorar el formulario sin iniciar sesión.</p>
+              <p className="flex-1 text-sm">Para publicar necesitas iniciar sesión. Puedes explorar el formulario sin iniciar sesión.</p>
               <Link href="/login" className="border border-white bg-white px-4 py-2 font-mono text-xs uppercase tracking-widest text-black transition hover:bg-black hover:text-white">
                 Iniciar sesión
               </Link>
@@ -597,7 +597,7 @@ export function Composer({
                 </Link>
               )}
               <p className="mt-3 text-[11px] leading-relaxed text-ink-500">
-                Tu correo nunca se muestra. Las reseñas aparecen con un alias (EST-XXXXXX) y la insignia de cuenta verificada.
+                Tu correo nunca se muestra. Las reseñas aparecen con un alias (EST-XXXXXX).
               </p>
             </div>
           </div>

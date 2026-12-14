@@ -109,9 +109,8 @@ export function AccountView({
           <p className="mt-1 font-mono text-3xl font-bold tracking-widest">{profile?.handle ?? '···'}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <span className="flex items-center gap-1.5 border border-white px-2 py-1 font-mono text-[10px] uppercase tracking-widest">
-              <IconShield className="h-3.5 w-3.5" /> Cuenta verificada
+              <IconShield className="h-3.5 w-3.5" /> Cuenta registrada
             </span>
-            {profile?.is_institutional && <TagChip inverted>Correo ITCH</TagChip>}
             {profile && (
               <TagChip>Miembro desde {new Date(profile.created_at).toLocaleDateString('es-MX', { month: 'short', year: 'numeric' })}</TagChip>
             )}

@@ -208,9 +208,11 @@ create trigger on_auth_user_created
 create or replace function public.reviews_guard()
 returns trigger language plpgsql set search_path = public as $$
 declare
-  reason text;
-  recent int;
-  today  int;
+  reason    text;
+  recent    int;
+  today     int;
+  joined    timestamptz;
+  daily_cap int;
 begin
   if current_user not in ('authenticated', 'anon') then
     return new;
@@ -236,10 +238,26 @@ begin
     if recent > 0 then
       raise exception using errcode = 'P0001', message = 'Espera un minuto antes de publicar otra reseña.';
     end if;
+    -- ANTI-BOT: new accounts (no email confirmation; sign-up is protected by CAPTCHA instead)
+    --   · must wait 10 min after creating the account before the first review
+    --   · max 3 reviews / 24 h during the first 7 days, or while they have an auto-hidden review
+    select created_at into joined from public.profiles where id = new.user_id;
+    if joined is null or joined > now() - interval '10 minutes' then
+      raise exception using errcode = 'P0001',
+        message = 'Tu cuenta es nueva: podrás publicar ' ||
+                  greatest(1, ceil(extract(epoch from (coalesce(joined, now()) + interval '10 minutes' - now())) / 60))::int ||
+                  ' min después de crearla.';
+    end if;
+    daily_cap := case
+      when joined > now() - interval '7 days'
+        or exists (select 1 from public.reviews r where r.user_id = new.user_id and r.hidden)
+      then 3 else 8 end;
     select count(*) into today from public.reviews
       where user_id = new.user_id and created_at > now() - interval '24 hours';
-    if today >= 8 then
-      raise exception using errcode = 'P0001', message = 'Límite diario alcanzado (8 reseñas cada 24 h).';
+    if today >= daily_cap then
+      raise exception using errcode = 'P0001',
+        message = 'Límite diario alcanzado (' || daily_cap || ' reseñas cada 24 h' ||
+                  case when daily_cap = 3 then ' para cuentas nuevas' else '' end || ').';
     end if;
     new.hidden       := false;
     new.report_count := 0;

@@ -197,7 +197,7 @@ export function ExploreView({
             className="mt-5 max-w-xl text-base leading-relaxed text-ink-300"
           >
             Filtra por carrera y materia, compara claridad, carga de trabajo y ambiente, y lee reseñas de cuentas
-            estudiantiles verificadas.
+            estudiantiles registradas.
           </motion.p>
 
           {/* phones/tablets: smaller mascot between the intro and the stats */}
