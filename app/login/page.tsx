@@ -25,6 +25,7 @@ export default function LoginPage() {
   const [msg, setMsg] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   // Anti-bot: Cloudflare Turnstile token (single use → reset after every attempt).
   const [captcha, setCaptcha] = useState<string | null>(null);
+  const [captchaFailed, setCaptchaFailed] = useState(false);
   const captchaRef = useRef<TurnstileHandle>(null);
   const needsCaptcha = !!TURNSTILE_SITE_KEY;
 
@@ -170,7 +171,30 @@ export default function LoginPage() {
               />
             </label>
 
-            <Turnstile ref={captchaRef} onToken={setCaptcha} className="flex justify-center" />
+            <Turnstile
+              ref={captchaRef}
+              onToken={(t) => {
+                setCaptcha(t);
+                if (t) setCaptchaFailed(false);
+              }}
+              onError={() => setCaptchaFailed(true)}
+              className="flex justify-center"
+            />
+            {captchaFailed && !captcha && (
+              <div className="flex items-center justify-between gap-3 border border-ink-500 p-3 text-sm">
+                <span>No se pudo completar la verificación anti-bots. Desactiva VPN o bloqueadores e inténtalo otra vez.</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCaptchaFailed(false);
+                    captchaRef.current?.reset();
+                  }}
+                  className="shrink-0 border border-white px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest hover:bg-white hover:text-black"
+                >
+                  Reintentar
+                </button>
+              </div>
+            )}
 
             <AnimatePresence>
               {msg && (

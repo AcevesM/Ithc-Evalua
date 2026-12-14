@@ -43,12 +43,14 @@ function loadScript(): Promise<void> {
 
 export type TurnstileHandle = { reset: () => void };
 
-export const Turnstile = forwardRef<TurnstileHandle, { onToken: (token: string | null) => void; className?: string }>(
-  function Turnstile({ onToken, className = '' }, ref) {
+export const Turnstile = forwardRef<TurnstileHandle, { onToken: (token: string | null) => void; onError?: () => void; className?: string }>(
+  function Turnstile({ onToken, onError, className = '' }, ref) {
     const boxRef = useRef<HTMLDivElement>(null);
     const widgetId = useRef<string | null>(null);
     const onTokenRef = useRef(onToken);
     onTokenRef.current = onToken;
+    const onErrorRef = useRef(onError);
+    onErrorRef.current = onError;
 
     useImperativeHandle(ref, () => ({
       reset: () => {
@@ -71,10 +73,16 @@ export const Turnstile = forwardRef<TurnstileHandle, { onToken: (token: string |
             appearance: 'interaction-only', // only shows up when Cloudflare needs a click
             callback: (t: string) => onTokenRef.current(t),
             'expired-callback': () => onTokenRef.current(null),
-            'error-callback': () => onTokenRef.current(null),
+            'error-callback': () => {
+              onTokenRef.current(null);
+              onErrorRef.current?.();
+            },
           });
         })
-        .catch(() => onTokenRef.current(null));
+        .catch(() => {
+          onTokenRef.current(null);
+          onErrorRef.current?.();
+        });
       return () => {
         cancelled = true;
         if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
