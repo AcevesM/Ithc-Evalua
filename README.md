@@ -83,7 +83,9 @@ scripts/
 ## 2. Supabase
 1. Crea un proyecto en <https://supabase.com>.
 2. **SQL Editor** → ejecuta en orden: `supabase/schema.sql`, `supabase/seed.sql`, `supabase/seed_professors.sql`, `supabase/seed_reticulas.sql` y `supabase/seed_grupos.sql`.
-3. **Authentication → Providers → Email**: déjalo activado con **Confirm email** encendido. Ese es el respaldo de la insignia "Cuenta verificada".
+3. **Authentication → Providers → Email**: activado, con **Confirm email** apagado (los correos de Supabase no llegaban bien a Outlook del Tec). En su lugar hay anti-bots:
+   - **CAPTCHA (Cloudflare Turnstile)**: crea un widget en <https://dash.cloudflare.com> → Turnstile (modo *Managed*, hostnames `itch-evalua.vercel.app` y `localhost`). La **Site Key** va en `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (`.env.local` y Vercel). La **Secret Key** va en **Authentication → Attack Protection → CAPTCHA protection** (provider *Turnstile*). Agrega primero la Site Key y publica; después activa el CAPTCHA en Supabase.
+   - **Cuentas nuevas** (trigger `reviews_guard`): 10 min antes de la primera reseña y máximo 3 al día durante la primera semana.
 4. **Authentication → URL Configuration**:
    - Site URL: `http://localhost:3000` (cámbiala por tu dominio de Vercel cuando despliegues).
    - Redirect URLs: `http://localhost:3000/auth/callback` y `https://TU-APP.vercel.app/auth/callback`.
