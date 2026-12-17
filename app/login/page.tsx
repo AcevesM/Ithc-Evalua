@@ -9,16 +9,31 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from '@/components/Turnstile';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase/client';
 
-type Mode = 'signin' | 'signup';
+// 'quick': just a name (Supabase anonymous sign-in; the name becomes the public alias).
+// 'email': accounts created earlier with email + password.
+type Mode = 'quick' | 'email';
 
 const MODES: { key: Mode; label: string }[] = [
-  { key: 'signin', label: 'Entrar' },
-  { key: 'signup', label: 'Crear cuenta' },
+  { key: 'quick', label: 'Solo tu nombre' },
+  { key: 'email', label: 'Tengo cuenta con correo' },
 ];
+
+// Mirrors the server rule in handle_new_user(): letters, numbers, spaces, . _ - (max 24).
+const cleanName = (s: string) =>
+  s
+    .replace(/\s+/g, ' ')
+    .replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 ._-]/g, '')
+    .trim()
+    .slice(0, 24);
+const letterCount = (s: string) => s.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '').length;
+
+const inputCls =
+  'mt-1 w-full border border-ink-800 bg-black px-3 py-3 text-sm placeholder:text-ink-500 focus:border-white focus:outline-none';
 
 export default function LoginPage() {
   const router = useRouter();
-  const [mode, setMode] = useState<Mode>('signin');
+  const [mode, setMode] = useState<Mode>('quick');
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -31,7 +46,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('error') === 'auth') {
-      setMsg({ kind: 'error', text: 'No pudimos iniciar tu sesión con ese enlace. Entra con tu correo y contraseña.' });
+      setMsg({ kind: 'error', text: 'No pudimos iniciar tu sesión con ese enlace. Inténtalo de nuevo.' });
     }
   }, []);
 
@@ -41,21 +56,17 @@ export default function LoginPage() {
     if (!isSupabaseConfigured) return setMsg({ kind: 'error', text: 'Supabase no está configurado (.env.local).' });
     if (needsCaptcha && !captcha) return setMsg({ kind: 'error', text: 'Espera un segundo a que termine la verificación anti-bots.' });
     const sb = getSupabase();
-    const options = captcha ? { captchaToken: captcha } : undefined;
+    const captchaOpt = captcha ? { captchaToken: captcha } : {};
     setBusy(true);
     try {
-      if (mode === 'signin') {
-        const { error } = await sb.auth.signInWithPassword({ email, password, options });
+      if (mode === 'quick') {
+        const clean = cleanName(name);
+        if (letterCount(clean) < 2) throw new Error('Escribe tu nombre o un apodo (mínimo 2 letras).');
+        const { error } = await sb.auth.signInAnonymously({ options: { ...captchaOpt, data: { name: clean } } });
         if (error) throw error;
       } else {
-        if (password.length < 8) throw new Error('La contraseña debe tener al menos 8 caracteres.');
-        const { data, error } = await sb.auth.signUp({ email, password, options });
+        const { error } = await sb.auth.signInWithPassword({ email, password, options: captchaOpt });
         if (error) throw error;
-        if (!data.session) {
-          // Only happens if "Confirm email" gets turned back on in Supabase.
-          setMsg({ kind: 'ok', text: 'Cuenta creada. Revisa tu correo para activarla.' });
-          return;
-        }
       }
       router.push('/');
       router.refresh();
@@ -65,14 +76,12 @@ export default function LoginPage() {
         kind: 'error',
         text: /invalid login/i.test(text)
           ? 'Correo o contraseña incorrectos.'
-          : /already registered|already exists/i.test(text)
-            ? 'Ese correo ya tiene cuenta. Usa “Entrar”.'
-            : /email address .* is invalid|invalid email/i.test(text)
-              ? 'Ese correo no es válido. Usa un correo real.'
+          : /anonymous sign-ins are disabled/i.test(text)
+            ? 'El acceso solo con nombre todavía no está activado. Inténtalo más tarde.'
             : /captcha/i.test(text)
               ? 'No pasó la verificación anti-bots. Inténtalo de nuevo.'
               : /rate limit|after \d+ seconds|too many/i.test(text)
-                ? 'Demasiados intentos seguidos. Espera un minuto e inténtalo de nuevo.'
+                ? 'Demasiados intentos seguidos. Espera un rato e inténtalo de nuevo.'
                 : text,
       });
     } finally {
@@ -80,6 +89,8 @@ export default function LoginPage() {
       captchaRef.current?.reset();
     }
   };
+
+  const waiting = needsCaptcha && !captcha;
 
   return (
     <main className="grid min-h-screen lg:grid-cols-2">
@@ -101,7 +112,7 @@ export default function LoginPage() {
             <span className="bg-white px-2 text-black">Cero trolls.</span>
           </motion.h1>
           <ul className="mt-10 space-y-3 font-mono text-xs uppercase tracking-widest text-ink-300">
-            {['Una reseña por profesor y materia', 'Tu correo nunca es público', 'Verificación anti-bots y moderación por reportes'].map((t, i) => (
+            {['Una reseña por profesor y materia', 'Sin correo ni contraseña', 'Verificación anti-bots y moderación por reportes'].map((t, i) => (
               <motion.li key={t} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.08 }} className="flex items-center gap-3">
                 <span className="h-px w-6 bg-white" /> {t}
               </motion.li>
@@ -121,7 +132,9 @@ export default function LoginPage() {
             <IconShield className="h-7 w-7" /> Acceso
           </h2>
           <p className="mt-2 text-sm text-ink-300">
-            Crea tu cuenta con tu correo y una contraseña. Tu correo nunca se muestra: tus reseñas aparecen con un alias.
+            {mode === 'quick'
+              ? 'Escribe tu nombre o un apodo y listo. Sin correo ni contraseña.'
+              : 'Entra con el correo y la contraseña de tu cuenta anterior.'}
           </p>
 
           <LayoutGroup id="login-modes">
@@ -146,30 +159,50 @@ export default function LoginPage() {
           </LayoutGroup>
 
           <form onSubmit={submit} className="mt-6 space-y-4">
-            <label className="block">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-ink-500">Correo</span>
-              <input
-                type="email"
-                required
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="tu@correo.com"
-                className="mt-1 w-full border border-ink-800 bg-black px-3 py-3 text-sm placeholder:text-ink-500 focus:border-white focus:outline-none"
-              />
-            </label>
-            <label className="block">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-ink-500">Contraseña</span>
-              <input
-                type="password"
-                required
-                minLength={mode === 'signup' ? 8 : undefined}
-                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 w-full border border-ink-800 bg-black px-3 py-3 text-sm focus:border-white focus:outline-none"
-              />
-            </label>
+            {mode === 'quick' ? (
+              <label className="block">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-ink-500">Tu nombre o apodo</span>
+                <input
+                  required
+                  autoFocus
+                  autoComplete="nickname"
+                  maxLength={24}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Ej. Emi, Kaiser, Ana L."
+                  className={inputCls}
+                />
+                <span className="mt-1.5 block text-xs text-ink-500">
+                  Se mostrará en tus reseñas con un código, por ejemplo “{cleanName(name) || 'Ana'} #4F2A”.
+                </span>
+              </label>
+            ) : (
+              <>
+                <label className="block">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-ink-500">Correo</span>
+                  <input
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="tu@correo.com"
+                    className={inputCls}
+                  />
+                </label>
+                <label className="block">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-ink-500">Contraseña</span>
+                  <input
+                    type="password"
+                    required
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className={inputCls}
+                  />
+                </label>
+              </>
+            )}
 
             <Turnstile
               ref={captchaRef}
@@ -212,16 +245,17 @@ export default function LoginPage() {
 
             <motion.button
               whileTap={{ scale: 0.98 }}
-              disabled={busy || (needsCaptcha && !captcha)}
+              disabled={busy || waiting}
               className="flex w-full items-center justify-center gap-2 border border-white bg-white py-3.5 font-mono text-xs font-bold uppercase tracking-widest text-black transition hover:bg-black hover:text-white disabled:opacity-50"
             >
-              {busy ? 'Procesando…' : needsCaptcha && !captcha ? 'Verificando…' : mode === 'signin' ? 'Entrar' : 'Crear cuenta'}
-              {!busy && !(needsCaptcha && !captcha) && <IconArrow className="h-4 w-4" />}
+              {busy ? 'Procesando…' : waiting ? 'Verificando…' : 'Entrar'}
+              {!busy && !waiting && <IconArrow className="h-4 w-4" />}
             </motion.button>
 
-            {mode === 'signup' && (
+            {mode === 'quick' && (
               <p className="font-mono text-[10px] uppercase leading-relaxed tracking-widest text-ink-500">
-                Cuentas nuevas: podrás publicar 10 min después de crearla y hasta 3 reseñas al día la primera semana.
+                Tu cuenta queda guardada en este navegador: no borres sus datos ni cierres sesión si quieres conservarla.
+                Cuentas nuevas: podrás publicar 10 min después y hasta 3 reseñas al día la primera semana.
               </p>
             )}
           </form>

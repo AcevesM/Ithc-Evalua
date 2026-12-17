@@ -182,18 +182,34 @@ create index if not exists proposals_user_idx         on public.proposals (user_
 -- 3a. Auto-create a pseudonymous profile for each new auth user.
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
+declare
+  -- Quick sign-up: students only type a name (Supabase anonymous sign-in with
+  -- options.data.name). It becomes the public alias "Name #A1B2"; empty, invalid or
+  -- offensive names fall back to the automatic EST-XXXXXX alias.
+  base   text := btrim(regexp_replace(coalesce(new.raw_user_meta_data->>'name', ''), '\s+', ' ', 'g'));
+  auto_h text := 'EST-' || upper(substr(md5(new.id::text), 1, 6));
+  h      text;
 begin
   -- OPTIONAL: only allow institutional accounts. Uncomment to enforce.
   -- if lower(split_part(new.email, '@', 2)) <> 'chihuahua.tecnm.mx' then
   --   raise exception 'Usa tu correo institucional @chihuahua.tecnm.mx';
   -- end if;
-  insert into public.profiles (id, handle, is_institutional)
-  values (
-    new.id,
-    'EST-' || upper(substr(md5(new.id::text), 1, 6)),
-    coalesce(lower(split_part(new.email, '@', 2)) = 'chihuahua.tecnm.mx', false)
-  )
-  on conflict (id) do nothing;
+  base := left(btrim(regexp_replace(base, '[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 ._-]', '', 'g')), 24);
+  if char_length(regexp_replace(base, '[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]', '', 'g')) < 2
+     or public.abuse_reason(base) is not null then
+    h := auto_h;
+  else
+    h := base || ' #' || upper(substr(md5(new.id::text), 7, 4));
+  end if;
+  begin
+    insert into public.profiles (id, handle, is_institutional)
+    values (new.id, h, coalesce(lower(split_part(new.email, '@', 2)) = 'chihuahua.tecnm.mx', false))
+    on conflict (id) do nothing;
+  exception when unique_violation then
+    insert into public.profiles (id, handle, is_institutional)
+    values (new.id, auto_h, false)
+    on conflict (id) do nothing;
+  end;
   return new;
 end $$;
 

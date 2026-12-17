@@ -597,7 +597,7 @@ export function Composer({
                 </Link>
               )}
               <p className="mt-3 text-[11px] leading-relaxed text-ink-500">
-                Tu correo nunca se muestra. Las reseñas aparecen con un alias (EST-XXXXXX).
+                Las reseñas aparecen con tu nombre o apodo y un código (ej. “Ana #4F2A”). Nunca se muestra un correo.
               </p>
             </div>
           </div>

@@ -6,8 +6,8 @@ import { IconClose, IconShield } from './icons';
 
 const RULES = [
   ['Una por persona', 'Una reseña por cuenta, por profesor y materia (restricción UNIQUE en la base de datos). Puedes editarla cuando quieras.'],
-  ['Cuentas protegidas', 'Solo cuentas registradas (con verificación anti-bots al crearlas) pueden publicar, votar, reportar o guardar.'],
-  ['Identidad protegida', 'Tu correo nunca es público: cada reseña muestra solo un alias EST-XXXXXX.'],
+  ['Cuentas protegidas', 'Solo cuentas creadas con verificación anti-bots pueden publicar, votar, reportar o guardar.'],
+  ['Identidad protegida', 'Entras solo con un nombre o apodo; cada reseña muestra ese apodo con un código (ej. “Ana #4F2A”). Nunca se pide ni se muestra un correo.'],
   ['Filtro anti-troll', 'Longitud mínima/máxima, lenguaje ofensivo, enlaces, spam de caracteres y MAYÚSCULAS se bloquean en el servidor.'],
   ['Cooldowns', '60 s entre reseñas y máximo 8 por día, aplicados por triggers en Postgres. Cuentas nuevas: esperan 10 min para publicar y tienen máximo 3 al día la primera semana.'],
   ['Reportes', 'Con 3 reportes de cuentas distintas una reseña se oculta automáticamente para moderación.'],

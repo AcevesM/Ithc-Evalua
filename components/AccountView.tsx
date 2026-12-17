@@ -115,7 +115,11 @@ export function AccountView({
               <TagChip>Miembro desde {new Date(profile.created_at).toLocaleDateString('es-MX', { month: 'short', year: 'numeric' })}</TagChip>
             )}
           </div>
-          <p className="mt-3 text-xs text-ink-500">Sesión: {user.email} — solo tú ves este correo.</p>
+          <p className="mt-3 text-xs text-ink-500">
+            {user.email
+              ? <>Sesión: {user.email} — solo tú ves este correo.</>
+              : 'Cuenta rápida (sin correo): queda guardada en este navegador. Si cierras sesión o borras sus datos, no podrás recuperarla.'}
+          </p>
         </div>
         <div className="flex gap-6">
           {TABS.map((t) => (
@@ -147,7 +151,14 @@ export function AccountView({
           </div>
         </LayoutGroup>
         <button
-          onClick={signOut}
+          onClick={() => {
+            if (
+              !user.email &&
+              !window.confirm('Tu cuenta no tiene correo: si cierras sesión no podrás volver a entrar a ella ni editar tus reseñas. ¿Cerrar sesión de todos modos?')
+            )
+              return;
+            void signOut();
+          }}
           className="border border-ink-800 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-ink-300 transition hover:border-white hover:text-white"
         >
           Cerrar sesión
