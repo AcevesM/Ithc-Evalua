@@ -180,7 +180,7 @@ export function ExploreView({
             animate={{ opacity: 1, y: 0 }}
             className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-ink-500"
           >
-            <PulseDot /> Base de datos estudiantil · ITCH
+            <PulseDot /> Hecho por estudiantes del ITCH
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
@@ -188,7 +188,7 @@ export function ExploreView({
             transition={{ type: 'spring', stiffness: 140, damping: 20, delay: 0.05 }}
             className="mt-4 max-w-4xl text-4xl font-bold leading-[0.95] tracking-tighter sm:text-6xl lg:text-7xl"
           >
-            Elige profe con <span className="bg-white px-2 text-black">datos</span>,<br className="hidden sm:block" /> no con rumores.
+            Encuentra a tu <span className="bg-white px-2 text-black">mejor profe</span>.<br className="hidden sm:block" /> Antes de inscribirte.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -196,8 +196,8 @@ export function ExploreView({
             transition={{ delay: 0.2 }}
             className="mt-5 max-w-xl text-base leading-relaxed text-ink-300"
           >
-            Filtra por carrera y materia, compara claridad, carga de trabajo y ambiente, y lee reseñas de cuentas
-            estudiantiles registradas.
+            Busca por carrera y materia, compara qué tan claro explica, cuánta tarea deja y cómo es su clase, y lee
+            lo que opinan otros estudiantes.
           </motion.p>
 
           {/* phones/tablets: smaller mascot between the intro and the stats */}

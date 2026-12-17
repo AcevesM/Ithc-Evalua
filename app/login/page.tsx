@@ -105,11 +105,11 @@ export default function LoginPage() {
             transition={{ type: 'spring', stiffness: 120, damping: 20 }}
             className="text-6xl font-bold leading-[0.95] tracking-tighter"
           >
-            Una voz.
+            Tu opinión
             <br />
-            Una cuenta.
+            ayuda a otros
             <br />
-            <span className="bg-white px-2 text-black">Cero trolls.</span>
+            a <span className="bg-white px-2 text-black">elegir mejor.</span>
           </motion.h1>
           <ul className="mt-10 space-y-3 font-mono text-xs uppercase tracking-widest text-ink-300">
             {['Una reseña por profesor y materia', 'Sin correo ni contraseña', 'Verificación anti-bots y moderación por reportes'].map((t, i) => (

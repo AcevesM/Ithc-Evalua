@@ -70,7 +70,7 @@ export const Turnstile = forwardRef<TurnstileHandle, { onToken: (token: string |
             sitekey: TURNSTILE_SITE_KEY,
             theme: light ? 'light' : 'dark',
             language: 'es',
-            appearance: 'interaction-only', // only shows up when Cloudflare needs a click
+            appearance: 'always', // always visible so students see the page is protected
             callback: (t: string) => onTokenRef.current(t),
             'expired-callback': () => onTokenRef.current(null),
             'error-callback': () => {
