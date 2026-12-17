@@ -186,9 +186,9 @@ export function ExploreView({
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: 'spring', stiffness: 140, damping: 20, delay: 0.05 }}
-            className="mt-4 max-w-4xl text-4xl font-bold leading-[0.95] tracking-tighter sm:text-6xl lg:text-7xl"
+            className="mt-4 max-w-4xl text-4xl font-bold leading-[1.08] tracking-tighter sm:text-6xl lg:text-7xl"
           >
-            Encuentra a tu <span className="bg-white px-2 text-black">mejor profe</span>.<br className="hidden sm:block" /> Antes de inscribirte.
+            Encuentra a tu <span className="inline-block bg-white px-2 pb-1 leading-[1.05] text-black">mejor profe</span>.<br className="hidden sm:block" /> Antes de inscribirte.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}

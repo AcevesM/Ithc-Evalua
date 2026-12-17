@@ -103,13 +103,13 @@ export default function LoginPage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-            className="text-6xl font-bold leading-[0.95] tracking-tighter"
+            className="text-6xl font-bold leading-[1.08] tracking-tighter"
           >
             Tu opinión
             <br />
             ayuda a otros
             <br />
-            a <span className="bg-white px-2 text-black">elegir mejor.</span>
+            a <span className="mt-2 inline-block bg-white px-2 pb-1 leading-[1.05] text-black">elegir mejor.</span>
           </motion.h1>
           <ul className="mt-10 space-y-3 font-mono text-xs uppercase tracking-widest text-ink-300">
             {['Una reseña por profesor y materia', 'Sin correo ni contraseña', 'Verificación anti-bots y moderación por reportes'].map((t, i) => (
